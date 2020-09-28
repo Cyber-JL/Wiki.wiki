@@ -1,6 +1,6 @@
 # Jude's Journal
 ## Course Journal
-*[[SYS140-20]]
+*[[SYS-140-20]]
 
 
 ***
