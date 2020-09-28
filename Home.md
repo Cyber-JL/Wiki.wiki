@@ -1,1 +1,8 @@
-SYS-100-02 journal
+# Jude's Journal
+## Course Journal
+*[[SYS140-20]]
+
+
+***
+
+# Topic
