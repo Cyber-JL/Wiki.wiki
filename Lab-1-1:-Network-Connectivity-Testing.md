@@ -60,25 +60,32 @@ Number of IP addresses assigned to www.champlain.edu: 2
 Record the following for the commands:
 
 **ipconfig**
+
 This command provides all current TCP/IP network configuration value, refreshes Dynamic Host Configuration Protocol (DHCP), and Domain Name System (DSN). When used without any parameters the command displays IPv4 and IPv6 addresses, subnet mask, and default gateway for all adapters.
 
-We can use this command to have fast access to view IPv4 and IPv6 addresses, subnet mask, and default gateway for all adapters in additon to the TCP/IP network configuration value, DHCP, DSN
+We can use this command to have fast access to view IPv4 and IPv6 addresses, subnet mask, and default gateway for all adapters in addition to the TCP/IP network configuration value, DHCP, DSN
 
 **ping**
-The command provides verification for IP connectivity to other TCP/IP by sending  Internet Control Message Protocol (ICMP) echo Request messages and displays the receipt of corresponding echo Reply messages alongside the amout of time it took to send the request and receive the receipt.
+
+The command provides verification for IP connectivity to other TCP/IP by sending Internet Control Message Protocol (ICMP) echo Request messages and displays the receipt of corresponding echo Reply messages alongside the amount of time it took to send the request and receive the receipt.
 
 This command can be used to troubleshoot connectivity, reachability, and name resolution. It can also be used to test both the computer name and the IP address of the computer.
 
 
-**tracert**
-The command provides the path by sending the first echo Request message with a TTL of 1 and incrementing the TTL by 1 on each subsequent transmission until the target responds or the maximum number of hops is reached. 
 
-This command can be used to figure out how many hops are taken to get to the desired destination. 
+**tracert**
+
+The command provides the path by sending the first echo Request message with a TTL of 1 and incrementing the TTL by 1 on each subsequent transmission until the target responds or the maximum number of hops is reached.
+
+This command can be used to figure out how many hops are taken to get to the desired destination.
+
 
 **nslookup **
+
 The command provides information about the impute Domain Name System (DNS) and the number of IP addresses that are assigned to any given link.
 
-It can be used to find the true name of DNS of a link and the number of IP addresses that are assigned to said link.
+It can be used to find the true name of DNS of a link and the number of IP addresses that are assigned to said link
+
 
 
 Document how you open a command prompt on Windows.
