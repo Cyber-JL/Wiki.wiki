@@ -1,3 +1,52 @@
+# Notes
+- local area network (LAN), is a network of users that share computer resources in a limited area.
+## 1-2 NETWORK TOPOLOGIES
+- Local area networks are defined in terms of the **_protocol_** and the _**topology**_ used for accessing the network. 
+- The Protocol: A set of rules established for users to exchange information. 
+- The topology: The network architecture of a network. 
+  - The most common architectures for LANs are the ring, bus, and star.
+- Token Ring Topology: A network topology configured in a logical ring that complements the token passing protocol
+- Token Passing: A technique in which an electrical token circulates around a network, and control of the token enables the user to gain access to the network
+- IEEE: Institute of Electrical and Electronics Engineers, one of the major standards-setting bodies for technological development
+- Deterministic: A type of network in which access to the network is provided at fixed time intervals
+### Disadvantages to a Token Ring system
+1. if an error changes the token pattern, it can cause the token to stop circulating
+2. The ring networks rely on each system to relay data to the next user
+   - A failed station can cause data traffic to cease
+3. The Token Ring path must be temporarily broken if a computer or any device connected to the network is to be removed or added to the network
+- **_A fix to this is to attach all the computers to a central Token Ring hub_**
+-Token Ring Hub: A hub that manages the passing of the token in a Token Ring network
+
+
+|   |   |   
+|---|---|
+|   |   |   
+|   |   |   
+|   |   |
+|   |   |
+|   |   |
+|   |   |
+|   |   |
+|   |   |
+|   |   |
+|   |   |
+|   |   |
+|   |   |
+|   |   |
+|   |   |
+|   |   |
+|   |   |
+|   |   |
+|   |   |
+|   |   |
+
+
+
+
+
+***
+
+
 ## Reading Questions
 What is the most common network topology? 
 -Star
