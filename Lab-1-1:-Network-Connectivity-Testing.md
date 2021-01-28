@@ -1,5 +1,5 @@
 # Summary
-
+In this lab, I was task with running some Network commands in cmd. The commands used provided specific information about my network connectivity in general and to specific destinations.
 ***
 ## Useful Commands/Instructions
 1. _ipconfig_
