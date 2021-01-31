@@ -1,4 +1,7 @@
-Part 1
+##Summary
+In this lab I had the task of running commands in Command Prompt. The purpose was to start to understand how to find information related to the computers connected and what it means.
+
+##Part 1
 
 **ipconfig**
 1.	IPv4 Address: 184.171.157.49
@@ -15,7 +18,7 @@ Part 1
 
 ![PingGoogle](https://user-images.githubusercontent.com/70959569/106319460-788e8580-623f-11eb-84fe-7336dac47d87.PNG)
  
-**Part 2**
+##Part 2
 tracert www.google.com 
 Total Number of Hops: 9 
 
