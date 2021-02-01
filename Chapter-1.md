@@ -15,10 +15,7 @@
   - The purpose of the link light
   - The purpose of using ping to test a network connection
 
-## Notes
-- local area network (LAN) is a network of users that share computer resources in a limited area.
-
-## NETWORK TOPOLOGIES
+*[[NETWORK TOPOLOGIES]]
 - Local area networks are defined in terms of the **_protocol_** and the _**topology**_ used for accessing the network. 
 - The Protocol: A set of rules established for users to exchange information. 
 - The topology: The network architecture of a network. 
