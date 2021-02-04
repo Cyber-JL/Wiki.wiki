@@ -1,5 +1,5 @@
 # Lab 2-2
-## Summary:
+## Summary
 In this part of the lab the task was to ping my default gateway and of another IP address and then record the MAC addresses that were being recorded in wire shark.
 
 ## Commands
