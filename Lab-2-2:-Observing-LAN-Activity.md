@@ -1,4 +1,7 @@
 # Lab 2-2
+Summary:
+In this part of the lab the task was to ping my default gateway and of another IP address and then record the MAC addresses that were being recorded in wire shark.
+
 ## Commands
 - ipconfig/all
 - Ping of Ip address - the ping command allows me to test the connection between my workstation and my IP address to see if the connection is live.
