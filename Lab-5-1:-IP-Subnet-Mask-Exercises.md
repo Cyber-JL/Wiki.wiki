@@ -1,4 +1,5 @@
 **Summary**
+- This lab was on converting subnet addresses and ip addresses
 
 **Tech Journal Questions**
 
