@@ -7,4 +7,9 @@ from there by looking at the chart I was able to find the new subnet addresses b
 the same was done with the broadcast address but all that was needed was to subtract 1 from the last part of the tri-add of the subnet address.
 For the range, the first had to be one more than the host address and the last had to be one less than the broadcast address the corresponded with the initial subnet address.
 
+## Tech Journal Question
+If you must support X equal-sized subnets, how many bits do you need in your subnet ID?
+
+It depends on the number of subnets that are needed and what the starting address it 
+
 
