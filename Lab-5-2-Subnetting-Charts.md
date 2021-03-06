@@ -1,9 +1,10 @@
 ## Summary
+In this lab we were tasked with finding subnet addresses from the host address, finding the broadcast address, and the range.
 
 ## Tech Journal Questions
 
 What steps would you take to subnet a network?
-First, Determine the number of host bits you'll need to support the users on each network segment.
+First, determine the number of host bits you'll need to support the users on each network segment.
 Second, Arrange the networks from largest to smallest in our subnet table.
 Third, Starting with the largest network, choose a suitable network address and determine the range of IPs that are available on that network.
 
