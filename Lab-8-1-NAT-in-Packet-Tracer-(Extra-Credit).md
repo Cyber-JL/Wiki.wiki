@@ -4,4 +4,4 @@ In this lab we were tasked with observing a Layer 3 Header change as a packet cr
 ## Commands
 - **sh ip nat translations**: outputs NAT Table and how TCP ports are used to track connections for the different Clients all using the same address
 
--**ip nat inside source list 1 pool champ overload**: Overload states that the IP can be used by many (up to 64,000) clients. 
+- **ip nat inside source list 1 pool champ overload**: Overload states that the IP can be used by many (up to 64,000) clients. 
