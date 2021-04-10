@@ -1,0 +1,2 @@
+## Summary
+in the second part of the lab we had to configure inter-vlan Lab 11-2: VLANs in Packet Tracer Part 2 by connecting the third switch to the router but before doing so we had to configure the FastEthernet0/4 port on the switch by running the following commands 
