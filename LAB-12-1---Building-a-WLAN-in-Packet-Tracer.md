@@ -1,0 +1,2 @@
+## Summary
+For this lab we were tasked with setting up a wireless network. First, we had to configure the wireless router by putting the correct ip addresses with the correct ports as well as setup a password. From there we had to connect the wireless router to the wired router which had to be connected to the server and both also needed to be configured. After that was done we connected the laptops to the wireless router so that we could access the web server via the web browser.
