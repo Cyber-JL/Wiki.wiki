@@ -9,9 +9,9 @@ In this lab, the task was to ti set up a small enterprise network using the VMWa
 
 * [Windows 10 VM Configuration](https://github.com/jude-lindale/Wiki/wiki/Windows-10-VM-Configuration)
 
-* 
+* [FW01 GUI Configuration](https://github.com/jude-lindale/Wiki/wiki/_new)
 
-
+*  Lab [Commands](https://github.com/jude-lindale/Wiki/wiki/Command-Dictinary)
 
 
 
