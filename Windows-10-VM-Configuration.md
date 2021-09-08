@@ -20,3 +20,17 @@
   * Set WKS01-Jude for From this location
   * Set WKS01-Jude\Administrators for Enter the object names
   * logout and login again
+
+* CMD
+  * Open Command Prompt or CMD
+  * Use the [`whoami`](https://github.com/jude-lindale/Wiki/wiki/Command-Dictinary) command
+
+* Internet Protocal Version 4 (TCP/IPv4) Propterties
+  * Open settings and choose network and internet
+  * Click on change adapter options
+  * Right click the adapter and choose properties
+  * Look for the check box that says 'Internet Protocal Version 4 (TCP/IPv4) and click on it
+  * Click the properties tab, if not already done:
+    * Put the IP address as 10.0.5.100
+    * Put the Subnet mask as 255.255.255.0
+    * Put the Default gateway and Preferred DNS server as 10.0.5.1 then press ok
