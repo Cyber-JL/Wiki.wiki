@@ -6,7 +6,7 @@ In this lab, the task was to ti set up a small enterprise network using the VMWa
 * Configure a Windows 10 Workstation to communicate with the internet.
 
 # Firewall - fw01
-## Firewall VM Configuration
+## [Firewall Configuration](https://github.com/jude-lindale/Wiki/wiki/Firewall-VM-Configuration)
 Using VSphere the firewall network adapters needed to be changed. Network adapter 1 was left alone using SYS255-03-WAN and Network adapter 2 had to be changed to SYS255-03-LAN-jude.lindale.
 
 ## Assign Interface 
