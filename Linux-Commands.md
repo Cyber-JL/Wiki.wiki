@@ -16,4 +16,3 @@ _cd_- change directory
 
 _/_- root directory
 
-nan
