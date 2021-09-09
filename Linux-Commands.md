@@ -1,18 +1,48 @@
 Commands:
 
-_nano_- create a file
+`sudo`- allows for admin abilities
 
-_mkdir_- create folder/directory
+`nano`- create a file
 
-_ls_- list directories of the cd /current or desired location 
+`nano filename.sh`- creates an executable file that will run script
 
-_echo_ is the equivalent to print in python
+`mkdir`- create folder/directory
 
-_whoami_- tells who the logged-in user is
+`mkdir -p Folder1/Folder2`- create a folder in a folder
 
-_cd_- change directory
+`rmdir`- remove directory
 
-  _cd.._- brings back to the previous directory
+`>` - redirect file/text or another file and will overwrite previously there
 
-_/_- root directory
+`>>` - redirect file/text and add to another file without overwriting
+
+`ls`- list directories of the cd /current or desired location 
+
+`cat`- reads file content
+
+`cat file1.txt >> file2.txt`- takes the content of file1 and puts it into file2
+
+`echo`-is the equivalent to print in python
+
+`echo "text" > file.txt`- puts text into file and can create the file
+
+`whoami`- tells who the logged-in user is
+
+`cd`- change directory
+
+`cd..`- brings back to the previous directory
+
+`/`- root directory
+
+`cp`- copy file to a folder ex. pc file.txt folder1/folder2
+
+`wc`- the number of files with the number of words and the character count
+
+`mv`- move command
+
+`mv filename newfilename`- rename a file
+
+`chomd`- change permissions of file
+
+
 
