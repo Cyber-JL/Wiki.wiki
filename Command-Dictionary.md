@@ -52,6 +52,8 @@
 
 `lsblk` - lists all block devices like disks and partitions
 
+`sudo mkfs`- create file system for disk/partition press tab twice to see all types of file systems
+
 # Windows Commands 
 *  `whoami` -
 * `hostname` -
