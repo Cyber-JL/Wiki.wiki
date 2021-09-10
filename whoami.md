@@ -1,0 +1,1 @@
+`whoami`- tells who the logged-in user is
