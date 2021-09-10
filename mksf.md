@@ -1,0 +1,1 @@
+`sudo mkfs`- create file system for disk/partition press tab twice to see all types of file systems
