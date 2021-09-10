@@ -13,7 +13,7 @@
 
 [`nano`](https://github.com/jude-lindale/Wiki/wiki/Nano)- create a file
 
-[`mkdir/rmdir`](https://github.com/jude-lindale/Wiki/wiki/mkdir/rmdir)
+[`mkdir/rmdir`](https://github.com/jude-lindale/Wiki/wiki/mkdir/rmdir)- make and delete directories
 
 [`ls`](https://github.com/jude-lindale/Wiki/wiki/ls)- list directories of the cd /current or desired location
 
