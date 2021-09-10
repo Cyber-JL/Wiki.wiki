@@ -1,0 +1,1 @@
+[`mkdir/rmdir`](https://github.com/jude-lindale/Wiki/wiki/mkdir-rmdir)- make and delete directories
