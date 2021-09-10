@@ -1,0 +1,1 @@
+[`sudo`](https://github.com/jude-lindale/Wiki/wiki/Sudo)- allows for admin abilities
