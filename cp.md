@@ -1,0 +1,1 @@
+`cp`- copy file to a folder ex. pc file.txt folder1/folder2
