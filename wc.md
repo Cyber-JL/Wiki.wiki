@@ -1,0 +1,1 @@
+`wc`- the number of files with the number of words and the character count
