@@ -3,7 +3,7 @@
 
 `exit`
 
-`sudo`- allows for admin abilities
+[`sudo`](https://github.com/jude-lindale/Wiki/wiki/Sudo)
 
 `nano`- create a file
 
