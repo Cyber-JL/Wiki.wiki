@@ -1,0 +1,1 @@
+`ls`- list directories of the cd /current or desired location 
