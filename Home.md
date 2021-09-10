@@ -15,5 +15,5 @@
 ***
 ## Commands
 
-[[Command Dictinary]] 
+[[Command Dictionary]] 
 
