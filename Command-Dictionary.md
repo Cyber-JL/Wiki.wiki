@@ -3,56 +3,42 @@
 
 `exit`
 
-[`sudo`](https://github.com/jude-lindale/Wiki/wiki/Sudo)
-
-`nano`- create a file
-
-`nano filename.sh`- creates an executable file that will run script
-
-`mkdir`- create folder/directory
-
-`mkdir -p Folder1/Folder2`- create a folder in a folder
-
-`rmdir`- remove directory
+`/`- root directory
 
 `>` - redirect file/text or another file and will overwrite previously there
 
 `>>` - redirect file/text and add to another file without overwriting
 
-`ls`- list directories of the cd /current or desired location 
+[`sudo`](https://github.com/jude-lindale/Wiki/wiki/Sudo)- allows for admin abilities
 
-`cat`- reads file content
+[`nano`](https://github.com/jude-lindale/Wiki/wiki/Nano)- create a file
 
-`cat file1.txt >> file2.txt`- takes the content of file1 and puts it into file2
+[`mkdir/rmdir`](https://github.com/jude-lindale/Wiki/wiki/mkdir/rmdir)
 
-`echo`-is the equivalent to print in python
+[`ls`](https://github.com/jude-lindale/Wiki/wiki/ls)- list directories of the cd /current or desired location
 
-`echo "text" > file.txt`- puts text into file and can create the file
+[`cat`](https://github.com/jude-lindale/Wiki/wiki/cat)- reads file content
 
-`whoami`- tells who the logged-in user is
+[`echo`](https://github.com/jude-lindale/Wiki/wiki/echo)-is the equivalent to print in python
 
-`cd`- change directory
+[`whoami`](https://github.com/jude-lindale/Wiki/wiki/whoami)- tells who the logged-in user is
 
-`cd..`- brings back to the previous directory
+[`cd`](https://github.com/jude-lindale/Wiki/wiki/cd)- change directory
 
-`/`- root directory
+[`cp`](https://github.com/jude-lindale/Wiki/wiki/cp)- copy
 
-`cp`- copy file to a folder ex. pc file.txt folder1/folder2
+[`wc`](https://github.com/jude-lindale/Wiki/wiki/wc)- word count
 
-`wc`- the number of files with the number of words and the character count
+[`mv`](https://github.com/jude-lindale/Wiki/wiki/mv)- move
 
-`mv`- move command
+[`chmod`](https://github.com/jude-lindale/Wiki/wiki/chmod)- change permissions of file
 
-`mv filename newfilename`- rename a file
+[`fdisk`](https://github.com/jude-lindale/Wiki/wiki/fdisk)- disk and partitons
 
-`chomd`- change permissions of file
+[`lsblk`](https://github.com/jude-lindale/Wiki/wiki/lsblk)- lists all block devices like disks and partitions
 
-`sudo fdisk -l` - list disks and partitions and more information
-- `sudo fdisk /dev/disk name
+[`mksf`](https://github.com/jude-lindale/Wiki/wiki/mksf)- create file system/partitions
 
-`lsblk` - lists all block devices like disks and partitions
-
-`sudo mkfs`- create file system for disk/partition press tab twice to see all types of file systems
 
 # Windows Commands 
 *  `whoami` -
