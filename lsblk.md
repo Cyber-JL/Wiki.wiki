@@ -1,0 +1,1 @@
+`lsblk` - lists all block devices like disks and partitions
