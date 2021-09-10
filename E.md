@@ -1,0 +1,1 @@
+[`echo`](https://github.com/jude-lindale/Wiki/wiki/echo)-is the equivalent to print in python
