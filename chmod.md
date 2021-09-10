@@ -1,0 +1,1 @@
+`chomd`- change permissions of file
