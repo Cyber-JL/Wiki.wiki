@@ -13,7 +13,7 @@
 
 
 ***
-## Commands
-
+## Resources
+[[Python]]
 [[Command Dictionary]] 
 
