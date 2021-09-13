@@ -15,5 +15,6 @@
 ***
 ## Resources
 [[Python]]
+
 [[Command Dictionary]] 
 
