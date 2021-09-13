@@ -1,0 +1,1 @@
+`mount`- shows all of the mounted devices
