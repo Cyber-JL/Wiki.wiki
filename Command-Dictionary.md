@@ -1,5 +1,9 @@
 # Linux Commands
 
+chown - change owner
+
+umount - demount disk
+ 
 `ping -c 1` 
 
 `exit`
@@ -9,6 +13,10 @@
 `>` - redirect file/text or another file and will overwrite previously there
 
 `>>` - redirect file/text and add to another file without overwriting
+
+`sha256sum` - generates hash for files and directories
+
+`sh526sum`
 
 [`sudo`](https://github.com/jude-lindale/Wiki/wiki/Sudo)- allows for admin abilities
 
@@ -44,9 +52,7 @@
 
 [`mount`](https://github.com/jude-lindale/Wiki/wiki/Mout) - mount disk
 
-chown - change owner
-
-umount - demount disk
+[`dd`](https://github.com/jude-lindale/Wiki/wiki/dd) - copies blocks from input and output can be a file, disk, or partition/volume (bit by bit copy)
 
 
 # Windows Commands 
