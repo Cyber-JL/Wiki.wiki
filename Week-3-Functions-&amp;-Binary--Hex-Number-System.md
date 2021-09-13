@@ -12,6 +12,14 @@ Assumptions and conditions
 Optional: Errors that can be thrown (We haven't covered error handling yet, so feel free to ignore this for now)
 
 
-## 
+## Built-in Functions
+|||||
+|||||
+|||||
 
-
+***
+## Useful Links
+### Google's Style Guide on commenting functions:
+https://google.github.io/styleguide/pyguide.html#383-functions-and-methods
+### How to import and use the math Module
+https://docs.python.org/3/library/math.html
