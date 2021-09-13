@@ -13,9 +13,6 @@ Optional: Errors that can be thrown (We haven't covered error handling yet, so f
 
 
 ## Built-in Functions
-|||||
-|||||
-|||||
 
 ***
 ## Useful Links
