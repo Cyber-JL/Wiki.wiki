@@ -42,7 +42,7 @@
 
 [`lshw`](https://github.com/jude-lindale/Wiki/wiki/lshw)
 
-[`mount`](https://github.com/jude-lindale/Wiki/wiki/Mout)cd
+[`mount`](https://github.com/jude-lindale/Wiki/wiki/Mout) - mount disk
 
 chown - change owner
 
