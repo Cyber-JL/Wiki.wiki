@@ -21,17 +21,6 @@
 | Strings | 'a', 'aa', 'aaa', 'Hello!', '11 cats' |
 |  |  |
 
-### Variable Names
-
-| Valid Variable Names | Invalid Variable Names |
-| --------- | -------- |  
-| balance | current-balance |
-| currentbalance | current balance |
-| current_balance | 4account |
-| _spam | 42 |
-| SPAM | total_$um |
-| account4 | 'hello' |
-
 ***
 
 
