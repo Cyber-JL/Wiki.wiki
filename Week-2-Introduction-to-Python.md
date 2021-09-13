@@ -29,7 +29,6 @@
 
 ***
 
-# Textbook Reading
 
 In Python, an object is a chunk of data that contains at least the following:
 * A _type_ that defines what it can do
