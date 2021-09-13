@@ -40,6 +40,14 @@
 
 [`mksf`](https://github.com/jude-lindale/Wiki/wiki/mksf)- create file system/partitions
 
+[`lshw`](https://github.com/jude-lindale/Wiki/wiki/lshw)
+
+[`mount`](https://github.com/jude-lindale/Wiki/wiki/Mout)cd
+
+chown - change owner
+
+umount - demount disk
+
 
 # Windows Commands 
 *  `whoami` -
