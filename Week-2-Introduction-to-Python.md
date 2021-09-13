@@ -1,4 +1,4 @@
-# Canvas Reading
+
 
 | Operator | Operation | Example | Answer |
 |----------|-----------|---------|--------|
