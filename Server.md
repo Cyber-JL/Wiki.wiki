@@ -18,4 +18,5 @@
 1. Using a command or powershell prompt run the commands:
    * `whoami`
    * `ping`
-Next is to [Installing the ADDS Role](https://github.com/jude-lindale/Wiki/wiki/Installing-the-ADDS-Role)
+
+### Next is to [Installing the ADDS Role](https://github.com/jude-lindale/Wiki/wiki/Installing-the-ADDS-Role)
