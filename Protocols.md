@@ -1,8 +1,4 @@
-
-
-[[TCP]] - Transmission Control Protocol
-
-  - need IP and Port number to connect with another device
+[[TCP]]
 
 [[DNS]]
 
