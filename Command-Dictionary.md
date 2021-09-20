@@ -48,7 +48,7 @@ umount - demount disk
 
 [`mksf`](https://github.com/jude-lindale/Wiki/wiki/mksf)- create file system/partitions
 
-[`lshw`](https://github.com/jude-lindale/Wiki/wiki/lshw)
+[`lshw`](https://github.com/jude-lindale/Wiki/wiki/lshw) - generate a quick overview of the examiner workstation hardware
 
 [`mount`](https://github.com/jude-lindale/Wiki/wiki/Mout) - mount disk
 
