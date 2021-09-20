@@ -1,1 +1,3 @@
-- on the transport and network layers
+- On the transport and network layers
+- Transmission Control Protocol
+- Need IP and Port number to connect with another device
