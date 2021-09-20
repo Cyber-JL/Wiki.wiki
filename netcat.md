@@ -1,1 +1,2 @@
-ncat
+- Command-line tool to communicate between TCP and or UDP
+- Used to send data between machiens
