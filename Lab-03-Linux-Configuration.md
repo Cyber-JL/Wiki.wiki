@@ -16,9 +16,7 @@
 - When back on the Network Manager go to set system hostname
   - change the host name to dhcp01-yourname is. dhcp01-jude
 ### Adding a privileged user
-
 Look back at [[Lab 02 DNS + ADDS Role]]
-
 ### Network testing
 - Login as the named user (not root!) and attempt to ping google.com, ad01 and fw01
   - it may not work but it should
