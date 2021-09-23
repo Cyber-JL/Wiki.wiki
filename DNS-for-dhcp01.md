@@ -1,4 +1,4 @@
 1. Switch to wks01
 2. Add dhcp01 to add a A and PTR records for dhcp01 which refers to lab 02
-    - refer to [[Lab 02 DNS + ADDS Role]]
+    - refer to [[Lab 02 DNS + ADDS Role]] [[DNS]]
 3. Ping dhcp01 from PowerShell 
