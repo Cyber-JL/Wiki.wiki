@@ -3,8 +3,7 @@
 - [[Networking]]
 - [[Adding a privileged user]]
 - [[Network testing]]
-
-### DNS
+- [[DNS for dhcp01]]
 - Switch to wks01
 - ping dhcp01-jude
   - should work
