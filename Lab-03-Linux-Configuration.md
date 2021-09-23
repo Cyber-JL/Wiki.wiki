@@ -1,5 +1,5 @@
 # Linux Configuration
-[[### Networking]]
+### [[Networking]]
 - for dhcp01 change network adapter 1 to be SYS255-03-LAN-jude.lindale
 - in the linux consol run `ifconfig` to check the existing IP that is supplied by a DHCP server
 - As root run `nmtui`
