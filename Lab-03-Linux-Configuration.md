@@ -4,9 +4,7 @@
 - [[Adding a privileged user]]
 - [[Network testing]]
 - [[DNS for dhcp01]]
-- Switch to wks01
-- ping dhcp01-jude
-  - should work
+
 ### Remote access
 - ssh to jude@dhcp01-jude
   - this will not work because the ICMP firewall rule for in and out need to be changed to allow a connection 
