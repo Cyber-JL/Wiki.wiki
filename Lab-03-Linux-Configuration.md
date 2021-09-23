@@ -19,4 +19,16 @@
 
 Look back at [[Lab 02 DNS + ADDS Role]]
 
+### Network testing
+- Login as the named user (not root!) and attempt to ping google.com, ad01 and fw01
+  - it may not work but it should
+### DNS
+- Switch to wks01
+- ping dhcp01-jude
+  - should work
+### Remote access
+- ssh to jude@dhcp01-jude
+  - this will not work because the ICMP firewall rule for in and out need to be changed to allow a connection 
+
+
 
