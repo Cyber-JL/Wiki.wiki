@@ -26,5 +26,5 @@ Using VSphere the firewall network adapters needed to be changed. Network adapte
   * Do not enable LAN DHCP Server
   * Do not revert to HTTP
 
-Next is [[Windows 10 VM Configuration]]
+### Next is [[Windows 10 VM Configuration]]
 
