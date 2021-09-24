@@ -34,3 +34,5 @@
     * Put the IP address as 10.0.5.100
     * Put the Subnet mask as 255.255.255.0
     * Put the Default gateway and Preferred DNS server as 10.0.5.1 then press ok
+
+### Next is [[FW01 GUI Configuration]]
