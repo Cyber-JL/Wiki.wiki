@@ -54,3 +54,36 @@ Blocks are easier to understand by looking at some indented code
 The program execution (or simply, execution) is a term for the current instruction being executed. If you print the source code on paper and put your finger on each line as it is executed, you can think of your finger as the program execution.
 
 Not all programs execute by simply going straight down, however. If you use your finger to trace through a program with flow control statements, you’ll likely find yourself jumping around the source code based on conditions, and you’ll probably skip entire clauses.
+
+### Flwo Control Statments
+https://youtu.be/lWeCgEbk-Ro
+
+### if Statements
+
+The most common type of flow control statement is the `if` statement. An `if` statement’s clause (that is, the block following the if statement) will execute `if` the statement’s condition is `True`. The clause is skipped if the condition is `False`.
+
+In plain English, an `if` statement could be read as, “If this condition is true, execute the code in the clause.” In Python, an `if` statement consists of the following:
+
+  * The `if` keyword
+  * A condition (that is, an expression that evaluates to True or False)
+  * A colon
+  * Starting on the next line, an indented block of code (called the if clause)
+
+### else Statments
+An `if` clause can optionally be followed by an `else` statement. The `else` clause is executed only when the `if` statement’s condition is `False`. In plain English, an else statement could be read as, “If this condition is true, execute this code. Or else, execute that code.” An `else` statement doesn’t have a condition, and in code, an `else` statement always consists of the following:
+
+  * The `else` keyword
+  * A colon
+  * Starting on the next line, an indented block of code (called the else clause)
+
+### elif Statment
+
+While only one of the `if` or `else` clauses will execute, you may have a case where you want one of many possible clauses to execute. The `elif` statement is an “else if” statement that always follows an `if` or another `elif` statement. It provides another condition that is checked only if any of the previous conditions were False. In code, an `elif` statement always consists of the following:
+
+  * The `elif` keyword
+  * A condition (that is, an expression that evaluates to True or False)
+  * A colon
+  * Starting on the next line, an indented block of code (called the elif clause)
+
+
+
