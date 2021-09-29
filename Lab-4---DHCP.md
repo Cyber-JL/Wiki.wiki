@@ -6,4 +6,4 @@ Install and configure Linux DHCP services on dhcp01.yourname.local.
 Lab 3 is complete and the environment is in a happy state. 
 
 1. [[SSH from AD01 -> DHCP01]]
-2. [[Install PuTTy]]
+2. [[PuTTy]]
