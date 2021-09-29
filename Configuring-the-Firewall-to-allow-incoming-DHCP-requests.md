@@ -4,11 +4,13 @@ The default configuration on CentOS is to enable the firewall and allow both ICM
 
 The following syntax adds the ports associated with dhcp permanently.  The --permanent flag is important.  If you fail to add this, the next time you reboot, your changes will be lost.  Make sure you reload the firewall to invoke the change.  List all the rules and make sure your dhcp service has been added.
 
-1. As root enter the following commands
+1. As root enter the following commands:
+
         firewall-cmd --list-all
         firewall-cmd --add-service=dhcp --permanent
         firewall-cmd --reload
         firewall-cmd --list-all
+
 2. Type `exit` twice to leave PuTTy   
 
 ### Next is [[Windows 10 DHCP Client]]   
