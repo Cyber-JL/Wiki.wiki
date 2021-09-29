@@ -9,5 +9,4 @@
 1. On AD01 go to server manager and click the on option next to IE Enhanced Security Configuration and turn Administrator off
 
 
-
-Next is ### [[PuTTy]]
+### Next is [[PuTTy]]
