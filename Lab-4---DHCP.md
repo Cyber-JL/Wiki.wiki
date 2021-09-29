@@ -9,3 +9,5 @@ Lab 3 is complete and the environment is in a happy state.
 2. [[PuTTy]]
 3. [[Configuring DHCP Services]]
 4. [[Starting DCHP Services]]
+5. [[Configuring the Firewall to allow incoming DHCP requests]] 
+6. [[Windows 10 DHCP Client]]   
