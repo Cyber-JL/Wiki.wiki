@@ -16,7 +16,7 @@
 5. The computer will reboot
 ### Check Netowrking
 1. Using a command or powershell prompt run the commands:
-   * `whoami`
+   * [`whoami`](https://github.com/jude-lindale/Wiki/wiki/Command-Dictionary)
    * `ping`
 
 ### Next is to [Installing the ADDS Role](https://github.com/jude-lindale/Wiki/wiki/Installing-the-ADDS-Role)
