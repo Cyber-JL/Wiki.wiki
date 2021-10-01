@@ -16,4 +16,7 @@
 3. If everything went well, a prompted for an administrator password will appear.  Use the one just created on AD01. There should show a successfully welcomed to the yourname domain.
 4. Restart wsk01
 
+[[Lab 03 Linux Configuration]]
+
+
   
