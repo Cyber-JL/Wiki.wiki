@@ -14,4 +14,4 @@
 10. When back on the Network Manager go to set system hostname
   - Change the host name to dhcp01-yourname is. dhcp01-jude
 
-[[Lab 03 Linux Configuration]]
+[[Adding a privileged user]]
