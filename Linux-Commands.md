@@ -1,48 +1,55 @@
-Commands:
+chown - change owner
 
-`sudo`- allows for admin abilities
+umount - demount disk
+ 
+`ping -c 1` 
 
-`nano`- create a file
+`exit`
 
-`nano filename.sh`- creates an executable file that will run script
-
-`mkdir`- create folder/directory
-
-`mkdir -p Folder1/Folder2`- create a folder in a folder
-
-`rmdir`- remove directory
+`/`- root directory
 
 `>` - redirect file/text or another file and will overwrite previously there
 
 `>>` - redirect file/text and add to another file without overwriting
 
-`ls`- list directories of the cd /current or desired location 
+`sha256sum` - generates hash for files and directories
 
-`cat`- reads file content
+`sh526sum`
 
-`cat file1.txt >> file2.txt`- takes the content of file1 and puts it into file2
+[`sudo`](https://github.com/jude-lindale/Wiki/wiki/Sudo)- allows for admin abilities
 
-`echo`-is the equivalent to print in python
+[`nano`](https://github.com/jude-lindale/Wiki/wiki/Nano)- create a file
 
-`echo "text" > file.txt`- puts text into file and can create the file
+[`mkdir/rmdir`](https://github.com/jude-lindale/Wiki/wiki/mkdir-rmdir)- make and delete directories
 
-`whoami`- tells who the logged-in user is
+[`ls`](https://github.com/jude-lindale/Wiki/wiki/ls)- list directories of the cd /current or desired location
 
-`cd`- change directory
+[`cat`](https://github.com/jude-lindale/Wiki/wiki/cat)- reads file content
 
-`cd..`- brings back to the previous directory
+[`echo`](https://github.com/jude-lindale/Wiki/wiki/echo)-is the equivalent to print in python
 
-`/`- root directory
+[`whoami`](https://github.com/jude-lindale/Wiki/wiki/whoami)- tells who the logged-in user is
 
-`cp`- copy file to a folder ex. pc file.txt folder1/folder2
+[`cd`](https://github.com/jude-lindale/Wiki/wiki/cd)- change directory
 
-`wc`- the number of files with the number of words and the character count
+[`cp`](https://github.com/jude-lindale/Wiki/wiki/cp)- copy
 
-`mv`- move command
+[`wc`](https://github.com/jude-lindale/Wiki/wiki/wc)- word count
 
-`mv filename newfilename`- rename a file
+[`mv`](https://github.com/jude-lindale/Wiki/wiki/mv)- move
 
-`chomd`- change permissions of file
+[`chmod`](https://github.com/jude-lindale/Wiki/wiki/chmod)- change permissions of file
 
+[`fdisk`](https://github.com/jude-lindale/Wiki/wiki/fdisk)- disk and partitons
 
+[`lsblk`](https://github.com/jude-lindale/Wiki/wiki/lsblk)- lists all block devices like disks and partitions
 
+[`mksf`](https://github.com/jude-lindale/Wiki/wiki/mksf)- create file system/partitions
+
+[`lshw`](https://github.com/jude-lindale/Wiki/wiki/lshw) - generate a quick overview of the examiner workstation hardware
+
+[`mount`](https://github.com/jude-lindale/Wiki/wiki/Mout) - mount disk
+
+[`dd`](https://github.com/jude-lindale/Wiki/wiki/dd) - copies blocks from input and output can be a file, disk, or partition/volume (bit by bit copy)
+
+[`netcat`](https://github.com/jude-lindale/Wiki/wiki/netcat) - 
