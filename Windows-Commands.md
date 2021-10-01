@@ -1,4 +1,3 @@
-*  [`whoami`](https://github.com/jude-lindale/Wiki/wiki/Command-Dictinary)
 * [`whoami`](https://github.com/jude-lindale/Wiki/wiki/Command-Dictionary)
 * [`hostname`](https://github.com/jude-lindale/Wiki/wiki/Command-Dictionary)
 * [`ping -c 1`](https://github.com/jude-lindale/Wiki/wiki/Command-Dictionary)
