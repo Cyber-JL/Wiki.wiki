@@ -12,3 +12,5 @@
    * Set Subnet mask to 24
    * Set Upstream gateway to 10.0.5.2
    * RFC1918 Networks:  Uncheck "Block private networks from entering via WAN"
+
+[[Lab 02 DNS + ADDS Role]]
