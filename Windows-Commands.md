@@ -1,4 +1,4 @@
-*  [`whoami`] 
+*  [[`whoami`]]
 * `hostname` -
 * `ping -n 1` -
 * `ipconfig` -
