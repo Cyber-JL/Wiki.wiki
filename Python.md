@@ -3,7 +3,6 @@
     * [Math Operations](https://github.com/jude-lindale/Wiki/wiki/Math-Operations#math-operations)
     * [Data Types](https://github.com/jude-lindale/Wiki/wiki/Data-Types)
     * [Functions](https://github.com/jude-lindale/Wiki/wiki/Functions)
-    * [Binary Hex Number System](https://github.com/jude-lindale/Wiki/wiki/Binary--Hex-Number-System)
     * [[Flow Control]]
        * Boolean Values
        * Boolean Operators
