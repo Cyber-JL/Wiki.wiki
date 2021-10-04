@@ -1,5 +1,5 @@
 # Subjects
-* ### [[Basic Python]] 
+* ### Basic Python
     * [Math Operations](https://github.com/jude-lindale/Wiki/wiki/Basic-Python/_#math-operations)
 * ### [Data Types](https://github.com/jude-lindale/Wiki/wiki/Data-Types)
 * ### [Functions](https://github.com/jude-lindale/Wiki/wiki/Functions)
