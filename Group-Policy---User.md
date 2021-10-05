@@ -13,4 +13,4 @@
 12. Press Apply and Ok
 13. on the far left, right-click the sys255-desktop GPO and click edit
 
-[[Nuking the Recycle Bin]]
+Continues here [[Nuking the Recycle Bin]]
