@@ -9,8 +9,6 @@
 
 [[Group Policy - User]]
 
-[[Creating a User Policy]]
-
 [[Nuking the Recycle Bin]]
 
 [[Creating a Computer Policy]]
