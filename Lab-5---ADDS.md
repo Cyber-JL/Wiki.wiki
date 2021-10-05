@@ -4,10 +4,15 @@
 * Apply settings to the groups and computers in the newly created OU.
 
 [[OU Structure Creation]]
+
 [[Create Users and Groups]]
+
 [[Group Policy - User]]
+
 [[Creating a User Policy]]
+
 [[Nuking the Recycle Bin]]
+
 [[Creating a Computer Policy]]
 
 
