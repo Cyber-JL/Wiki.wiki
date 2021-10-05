@@ -43,13 +43,13 @@ As root provide a screenshot showing the results of
 
 
 ### permissions
-r - can read
-w - can write
-x - can execute
-u - user
-g - group
-o - other
-a - all
+* r - can read
+* w - can write
+* x - can execute
+* u - user
+* g - group
+* o - other
+* a - all
 
 ## chang directory permissions
 
