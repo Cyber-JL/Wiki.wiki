@@ -4,7 +4,6 @@
 3. Click on Security Options
 4. Choose Interactive logon: Don't display the last signed-in 
 5. Enable it
-
-* in power shell write the following commands
-1. gpupdate /force
-2. gpresult /scope computer /r
+6. In power shell write the following commands
+* `gpupdate /force`
+* `gpresult /scope computer /r`
