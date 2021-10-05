@@ -4,5 +4,8 @@
 4. Find the Remove Recycle Bin Icon From Desktop option
 5. Double click and Enable it
 6. Press apply and ok then close
+7. In powershell write the following command
+* gpresult /r
+
 
 [[Creating a Computer Policy]]
