@@ -23,3 +23,65 @@ As root provide a screenshot showing the results of
 
     ls -l /management
 
+### create groups
+
+    groupadd mygroup
+
+### create user
+
+    sudo useradd username
+    
+    sudo passwd username
+
+### create directory
+
+    mkdir directoryname
+
+## add user to group
+
+    usermod -aG g groupname username
+
+
+### permissions
+r - can read
+w - can write
+x - can execute
+u - user
+g - group
+o - other
+a - all
+
+## chang directory permissions
+
+   chmod +rwx filename 
+
+   chmod -rwx directoryname 
+
+   chmod +x filename 
+
+   chmod -wx filename
+
+
+## change users primary group
+   
+    usermod -g groupname username
+
+## Change ownership
+
+    chown name filename
+
+    chown name foldername
+
+## chnage permissions for group owner
+
+    chmod g+w filename
+
+    chmod g-wx filename
+
+## Change permission for group users
+  
+    chmod o+w filename
+
+    chmod o-rwx foldername
+
+
