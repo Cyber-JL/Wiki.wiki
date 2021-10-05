@@ -1,0 +1,1 @@
+1. Drop the policies folder under user configuration
