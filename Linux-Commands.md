@@ -55,3 +55,9 @@ umount - demount disk
 [`netcat`](https://github.com/jude-lindale/Wiki/wiki/netcat) - 
 
 `dmesg` - print or control the kernel ring buffer
+
+`blockdev` - call block device ioctls from the command line
+
+`mmls` - Display the partition layout of a volume system (partition tables)
+
+`udevadm` - udev management tool
