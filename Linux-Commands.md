@@ -53,3 +53,5 @@ umount - demount disk
 [`dd`](https://github.com/jude-lindale/Wiki/wiki/dd) - copies blocks from input and output can be a file, disk, or partition/volume (bit by bit copy)
 
 [`netcat`](https://github.com/jude-lindale/Wiki/wiki/netcat) - 
+
+[[`dmesg`]]
