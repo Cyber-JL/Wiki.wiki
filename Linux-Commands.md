@@ -54,4 +54,4 @@ umount - demount disk
 
 [`netcat`](https://github.com/jude-lindale/Wiki/wiki/netcat) - 
 
-[[dmesg]]
+`dmesg` - print or control the kernel ring buffer
