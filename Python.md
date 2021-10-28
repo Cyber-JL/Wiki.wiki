@@ -77,14 +77,7 @@ Return value, it's usage and type
 Assumptions and conditions
 Optional: Errors that can be thrown (We haven't covered error handling yet, so feel free to ignore this for now)
 
-***
-## Useful Links
-### Google's Style Guide on commenting functions:
-https://google.github.io/styleguide/pyguide.html#383-functions-and-methods
-### How to import and use the math Module
-https://docs.python.org/3/library/math.html
-### Built in Functions
-https://docs.python.org/3/library/functions.html
+
 # Flow Control p1
 ### Boolean Values
 While the integer, floating-point, and string data types have an unlimited number of possible values, the Boolean data type has only two values: `True` and `False`. (Boolean is capitalized because the data type is named after mathematician George Boole.) When typed as Python code, the Boolean values `True` and `False` lack the quotes you place around strings, and they always start with a capital T or F, with the rest of the word in lowercase.
@@ -167,3 +160,11 @@ While only one of the `if` or `else` clauses will execute, you may have a case w
   * A condition (that is, an expression that evaluates to True or False)
   * A colon
   * Starting on the next line, an indented block of code (called the elif clause)
+
+## Useful Links
+### Google's Style Guide on commenting functions:
+https://google.github.io/styleguide/pyguide.html#383-functions-and-methods
+### How to import and use the math Module
+https://docs.python.org/3/library/math.html
+### Built in Functions
+https://docs.python.org/3/library/functions.html
