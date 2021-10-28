@@ -28,5 +28,5 @@
 * [Data Types](https://github.com/jude-lindale/Wiki/wiki/Python#data-types)
 * [Functions](https://github.com/jude-lindale/Wiki/wiki/Python#functions)
 * [Commenting Functions](https://github.com/jude-lindale/Wiki/wiki/Python#commenting-functions)
-* [Flow Controls](https://github.com/jude-lindale/Wiki/wiki/Python/_edit#flow-control)
-* [[Lists]]
+* [Flow Controls](https://github.com/jude-lindale/Wiki/wiki/Python#flow-control)
+* [Lists](https://github.com/jude-lindale/Wiki/wiki/Python#lists)
