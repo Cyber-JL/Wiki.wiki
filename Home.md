@@ -30,3 +30,4 @@
 * [Commenting Functions](https://github.com/jude-lindale/Wiki/wiki/Python#commenting-functions)
 * [Flow Controls](https://github.com/jude-lindale/Wiki/wiki/Python#flow-control)
 * [Lists](https://github.com/jude-lindale/Wiki/wiki/Python#lists)
+* [Methods](https://github.com/jude-lindale/Wiki/wiki/Python#methods)
