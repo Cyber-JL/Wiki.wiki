@@ -78,7 +78,7 @@ Assumptions and conditions
 Optional: Errors that can be thrown (We haven't covered error handling yet, so feel free to ignore this for now)
 
 
-# Flow Control p1
+# Flow Control 
 ### Boolean Values
 While the integer, floating-point, and string data types have an unlimited number of possible values, the Boolean data type has only two values: `True` and `False`. (Boolean is capitalized because the data type is named after mathematician George Boole.) When typed as Python code, the Boolean values `True` and `False` lack the quotes you place around strings, and they always start with a capital T or F, with the rest of the word in lowercase.
 
@@ -108,8 +108,6 @@ The computer will evaluate the left expression first, and then it will evaluate 
 
 The Boolean operators have an order of operations just like the math operators do. After any math and comparison operators evaluate, Python evaluates the `not` operators first, then the `and` operators, and then the `or` operators.
 
-# Flow Control p2
-
 ### Element of Flow Control
 Flow control statements often start with a part called the condition, and all are followed by a block of code called the clause. Before you learn about Python’s specific flow control statements, I’ll cover what a condition and a block are.
 
@@ -131,8 +129,6 @@ The program execution (or simply, execution) is a term for the current instructi
 
 Not all programs execute by simply going straight down, however. If you use your finger to trace through a program with flow control statements, you’ll likely find yourself jumping around the source code based on conditions, and you’ll probably skip entire clauses.
 
-### Flwo Control Statments
-https://youtu.be/lWeCgEbk-Ro
 
 ### if Statements
 
