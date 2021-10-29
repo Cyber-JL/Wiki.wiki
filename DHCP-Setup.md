@@ -14,9 +14,9 @@
     * add DNS server i.e. ad02-jude
     * nothing for WIMS sever
     * Activate Scope
-9. Go to wsk02-jude
+9. Go to wsk03-jude
 10. Make sure network adapter is DHCP not static
 11. Go to PowerShell
 12. Release and Renew ipconfig
-13. Make sure that WSK02 is in the the DHCP Address Leases
+13. Make sure that WSK03 is in the the DHCP Address Leases on ad02
    
