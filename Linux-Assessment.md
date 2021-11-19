@@ -2,7 +2,7 @@
 ## You will need to network your system with an IP of your choice
 - as root run `nmtui` to configure network
 - Hostname
-- IP address of my choosing /24
+- 10.0.5.4/24
 - Gateway 10.0.5.2
 - DNS 10.0.5.6
 ## Named sudo user
