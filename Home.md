@@ -1,9 +1,7 @@
 # Jude's Tech-Journal
 ## Course Journal
-
-* [[CSI-160-03]]
-
 * [[FOR-240-02]]
+
 * [[FOR-340-02]]
 
 * [[NET-150-01]]
