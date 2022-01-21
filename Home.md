@@ -22,7 +22,7 @@
 
 [[Ethical Hacking]]
 
-# [[Python]]
+## Python
 * [[Basic Syntax]]
 * [Math Operations](https://github.com/jude-lindale/Wiki/wiki/Python#math-operations)
 * [Data Types](https://github.com/jude-lindale/Wiki/wiki/Python#data-types)
