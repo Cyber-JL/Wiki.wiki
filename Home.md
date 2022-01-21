@@ -22,8 +22,12 @@
 
 [[Ethical Hacking]]
 
-## Python
+## Advanced Python
 * [[Basic Syntax]]
+* [[Basic Python Semantics: Variables and Objects]]
+
+
+## Python
 * [Math Operations](https://github.com/jude-lindale/Wiki/wiki/Python#math-operations)
 * [Data Types](https://github.com/jude-lindale/Wiki/wiki/Python#data-types)
 * [Functions](https://github.com/jude-lindale/Wiki/wiki/Python#functions)
