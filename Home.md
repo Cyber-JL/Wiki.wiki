@@ -25,6 +25,11 @@
 ## Advanced Python
 * [[Basic Syntax]]
 * [[Basic Python Semantics: Variables and Objects]]
+* [[Basic Python Semantics: Operators]]
+* [[Built-in Types: Simple Values]]
+* [[Built-in Datastructures]]
+* [[Control Flow]]
+* [[Defining Functions]]
 
 
 ## Python
