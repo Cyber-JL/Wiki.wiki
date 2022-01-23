@@ -14,3 +14,16 @@ an Orange is somehow associated with a Basket and that an Apple is also somehow 
 ## Data describes objects
 
  Data typically represents the individual characteristics of a certain object. A class can define specific sets of characteristics that are shared by all objects of that class. Any specific object can have different data values for the given characteristics.
+
+## Behaviors are actions
+
+## Hiding details and creating the public interface
+
+## Composition
+
+## Inheritance
+
+## Inheritance provides abstraction
+
+## Multiple inheritance
+
