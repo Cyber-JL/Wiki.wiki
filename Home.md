@@ -31,6 +31,7 @@
 * [[Control Flow]]
 * [[Defining Functions]]
 * [[Objects and classes]]
+* [[Attributes and behaviors]]
 
 [[notes]]
 
