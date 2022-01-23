@@ -30,7 +30,7 @@
 * [[Built-in Datastructures]]
 * [[Control Flow]]
 * [[Defining Functions]]
-* [[Object-oriented Design]]
+* [[Objects and classes]]
 
 [[notes]]
 
