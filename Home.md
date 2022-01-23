@@ -31,6 +31,7 @@
 * [[Control Flow]]
 * [[Defining Functions]]
 
+[[notes]]
 
 ## Python
 * [Math Operations](https://github.com/jude-lindale/Wiki/wiki/Python#math-operations)
