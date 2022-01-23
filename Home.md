@@ -30,8 +30,15 @@
 * [[Built-in Datastructures]]
 * [[Control Flow]]
 * [[Defining Functions]]
-* [[Objects and classes]]
-
+* [[Chap 1. Object-oriented Design]]
+    * [Objects and Classes](https://github.com/jude-lindale/Wiki/wiki/Chap-1.-Object-oriented-Design#objects-and-classes)
+    * [Data describes objects](https://github.com/jude-lindale/Wiki/wiki/Chap-1.-Object-oriented-Design#data-describes-objects)
+    * [Behaviors are actions](https://github.com/jude-lindale/Wiki/wiki/Chap-1.-Object-oriented-Design#behaviors-are-actions)
+    * [Hiding details and creating the public interface](https://github.com/jude-lindale/Wiki/wiki/Chap-1.-Object-oriented-Design#hiding-details-and-creating-the-public-interface)
+    * [Composition](https://github.com/jude-lindale/Wiki/wiki/Chap-1.-Object-oriented-Design#composition)
+    * [Inheritance](https://github.com/jude-lindale/Wiki/wiki/Chap-1.-Object-oriented-Design#inheritance)
+    * [Inheritance provides abstraction](https://github.com/jude-lindale/Wiki/wiki/Chap-1.-Object-oriented-Design#inheritance-provides-abstraction)
+    * [Multiple inheritance](https://github.com/jude-lindale/Wiki/wiki/Chap-1.-Object-oriented-Design#multiple-inheritance)
 
 [[notes]]
 
