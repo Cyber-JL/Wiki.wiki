@@ -23,6 +23,7 @@
 [[Ethical Hacking]]
 
 ## Advanced Python
+* [[Object Slides]]
 * [[Basic Syntax]]
 * [[Basic Python Semantics: Variables and Objects]]
 * [[Basic Python Semantics: Operators]]
