@@ -40,7 +40,7 @@
     * [Inheritance](https://github.com/jude-lindale/Wiki/wiki/Chap-1.-Object-oriented-Design#inheritance)
     * [Inheritance provides abstraction](https://github.com/jude-lindale/Wiki/wiki/Chap-1.-Object-oriented-Design#inheritance-provides-abstraction)
     * [Multiple inheritance](https://github.com/jude-lindale/Wiki/wiki/Chap-1.-Object-oriented-Design#multiple-inheritance)
-
+* [[Class example]]
 
 
 ## Python
