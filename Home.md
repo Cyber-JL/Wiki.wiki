@@ -42,16 +42,19 @@
     * [Multiple inheritance](https://github.com/jude-lindale/Wiki/wiki/Chap-1.-Object-oriented-Design#multiple-inheritance)
 * [[Class example]]
 * [[Chap 2. Objects in Python]]
-    *
-    *
-    *
-    *
-    *
-    *
-    *
-    *
-
-
+    * [Creating Python Classes](https://github.com/jude-lindale/Wiki/wiki/Chap-2.-Objects-in-Python#creating-python-classes)
+    * [Adding Attributes](https://github.com/jude-lindale/Wiki/wiki/Chap-2.-Objects-in-Python#adding-attributes)
+    * [Making it do something](https://github.com/jude-lindale/Wiki/wiki/Chap-2.-Objects-in-Python#making-it-do-something)
+    * [Talking to yourself](https://github.com/jude-lindale/Wiki/wiki/Chap-2.-Objects-in-Python#talking-to-yourself)
+    * [More Arguments](https://github.com/jude-lindale/Wiki/wiki/Chap-2.-Objects-in-Python#more-arguments)
+    * [Initializing the Object](https://github.com/jude-lindale/Wiki/wiki/Chap-2.-Objects-in-Python#initializing-the-object)
+    * [Constructing a point](https://github.com/jude-lindale/Wiki/wiki/Chap-2.-Objects-in-Python#constructing-a-point)
+    * [Modules and Packages](https://github.com/jude-lindale/Wiki/wiki/Chap-2.-Objects-in-Python#modules-and-packages)
+    * [Organizing the Modules](https://github.com/jude-lindale/Wiki/wiki/Chap-2.-Objects-in-Python#organizing-the-modules)
+    * [Absolute Imports](https://github.com/jude-lindale/Wiki/wiki/Chap-2.-Objects-in-Python#absolute-imports)
+    * [Relative Imports](https://github.com/jude-lindale/Wiki/wiki/Chap-2.-Objects-in-Python#relative-imports)
+    * [Organizing Module Contents](https://github.com/jude-lindale/Wiki/wiki/Chap-2.-Objects-in-Python#organizing-module-contents)
+    * [Who can access data](https://github.com/jude-lindale/Wiki/wiki/Chap-2.-Objects-in-Python#who-can-access-data)
 
 ## Python
 * [Math Operations](https://github.com/jude-lindale/Wiki/wiki/Python#math-operations)
