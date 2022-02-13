@@ -55,6 +55,7 @@
     * [Relative Imports](https://github.com/jude-lindale/Wiki/wiki/Chap-2.-Objects-in-Python#relative-imports)
     * [Organizing Module Contents](https://github.com/jude-lindale/Wiki/wiki/Chap-2.-Objects-in-Python#organizing-module-contents)
     * [Who can access data](https://github.com/jude-lindale/Wiki/wiki/Chap-2.-Objects-in-Python#who-can-access-data)
+* [[Chap 3. When Objects Are Alike]]
 
 ## Python
 * [Math Operations](https://github.com/jude-lindale/Wiki/wiki/Python#math-operations)
