@@ -56,6 +56,14 @@
     * [Organizing Module Contents](https://github.com/jude-lindale/Wiki/wiki/Chap-2.-Objects-in-Python#organizing-module-contents)
     * [Who can access data](https://github.com/jude-lindale/Wiki/wiki/Chap-2.-Objects-in-Python#who-can-access-data)
 * [[Chap 3. When Objects Are Alike]]
+    * [Basic Inheritance](https://github.com/jude-lindale/Wiki/wiki/Chap-3.-When-Objects-Are-Alike#basic-inheritance)
+    * [Extending Built-ins](https://github.com/jude-lindale/Wiki/wiki/Chap-3.-When-Objects-Are-Alike#extending-built-ins)
+    * [Overriding and Super](https://github.com/jude-lindale/Wiki/wiki/Chap-3.-When-Objects-Are-Alike#overriding-and-super)
+    * [Multiple Inheritance](https://github.com/jude-lindale/Wiki/wiki/Chap-3.-When-Objects-Are-Alike#multiple-inheritance)
+    * [The Diamond Problem](https://github.com/jude-lindale/Wiki/wiki/Chap-3.-When-Objects-Are-Alike#the-diamond-problem)
+    * [Different Sets of Arguments](https://github.com/jude-lindale/Wiki/wiki/Chap-3.-When-Objects-Are-Alike#different-sets-of-arguments)
+    * [Polymorphism](https://github.com/jude-lindale/Wiki/wiki/Chap-3.-When-Objects-Are-Alike#polymorphism)
+    * [Demystifying the magic](https://github.com/jude-lindale/Wiki/wiki/Chap-3.-When-Objects-Are-Alike#demystifying-the-magic)
 
 ## Python
 * [Math Operations](https://github.com/jude-lindale/Wiki/wiki/Python#math-operations)
