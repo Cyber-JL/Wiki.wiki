@@ -20,9 +20,14 @@ The simplest use of inheritance is to add functionality to an existing class._st
             self.email = email
             Contact.all_contacts.append(self)
 
+This example introduces us to class variables. The all_contacts list, because it is part of the class definition, is shared by all instances of this class. This means that there is only one Contact.all_contacts list, which we can access as Contact.all_contacts. Less obviously, we can also access it as self.all_contacts on any object instantiated from Contact. If the field can't be found on the object, then it will be found on the class and thus refer to the same single list.
 
+This is a simple class that allows us to track a couple of pieces of data about each contact. But what if some of our contacts are also suppliers that we need to order supplies from? We could add an order method to the Contact class, but that would allow people to accidentally order things from contacts who are customers or family friends. Instead, let's create a new Supplier class that acts like our Contact class, but has an additional order method:
 
-
+    class Supplier(Contact):
+        def order(self, order):
+            print("If this were a real system we would send "
+                    "'{}' order to '{}'".format(order, self.name))
 
 ## Extending Built-ins
 
