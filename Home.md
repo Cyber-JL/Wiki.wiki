@@ -23,6 +23,7 @@
 [[Ethical Hacking]]
 
 ## Advanced Python
+* [[Python OOP Video 1,2,3,4]]
 * [[Object Slides]]
 * [[Basic Syntax]]
 * [[Basic Python Semantics: Variables and Objects]]
@@ -40,7 +41,6 @@
     * [Inheritance](https://github.com/jude-lindale/Wiki/wiki/Chap-1.-Object-oriented-Design#inheritance)
     * [Inheritance provides abstraction](https://github.com/jude-lindale/Wiki/wiki/Chap-1.-Object-oriented-Design#inheritance-provides-abstraction)
     * [Multiple inheritance](https://github.com/jude-lindale/Wiki/wiki/Chap-1.-Object-oriented-Design#multiple-inheritance)
-* [[Class example]]
 * [[Chap 2. Objects in Python]]
     * [Creating Python Classes](https://github.com/jude-lindale/Wiki/wiki/Chap-2.-Objects-in-Python#creating-python-classes)
     * [Adding Attributes](https://github.com/jude-lindale/Wiki/wiki/Chap-2.-Objects-in-Python#adding-attributes)
