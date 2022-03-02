@@ -357,7 +357,7 @@ This is a simple class that allows us to track a couple of pieces of data about 
             print("If this were a real system we would send "
                     "'{}' order to '{}'".format(order, self.name))
 
-## Extending Built-ins
+### Extending Built-ins
 An interesting use of inheritance is adding functionality to built-in classes. In the Contact class seen earlier, we are adding contacts to a list of all contacts. What if we also wanted to search that list by name? Well, we could add a method on the Contact class to search it, but it feels like this method actually belongs to the list itself. We can do this using inheritance:
 
     class ContactList(list):
@@ -403,7 +403,7 @@ We can extend the dict class, which is, similar to the list, the class that is c
             return longest
 Most built-in types can be similarly extended. Commonly extended built-ins are object, list, set, dict, file, and str. Numerical types such as int and float are also occasionally inherited from.
 
-## Overriding and Super
+### Overriding and Super
 Our contact class allows only a name and an e-mail address. This may be sufficient for most contacts, but what if we want to add a phone number for our close friends? we can do this easily by just setting a phone attribute on the contact after it is constructed. But if we want to make this third variable available on initialization, we have to override __init__. Overriding means altering or replacing a method of the superclass with a new method (with the same name) in the subclass. No special syntax is needed to do this; the subclass's newly created method is automatically called instead of the superclass's method. For example:
 
     class Friend(Contact):
@@ -451,7 +451,7 @@ Inheritance is also a viable solution, and that's what we want to explore. Let's
             self.state = state
             self.code = code
 
-## The Diamond Problem
+### The Diamond Problem
 
 We can use multiple inheritance to add this new class as a parent of our existing Friend class. The tricky part is that we now have two parent __init__ methods both of which need to be initialized. And they need to be initialized with different arguments. How do we do this? Well, we could start with a naive approach:
 
@@ -566,10 +566,16 @@ First, call_me of Subclass calls super().call_me(), which happens to refer to Le
 
 Pay particular attention to this: the super call is not calling the method on the superclass of LeftSubclass (which is BaseClass). Rather, it is calling RightSubclass, even though it is not a direct parent of LeftSubclass! This is the next method, not the parent method. RightSubclass then calls BaseClass and the super calls have ensured each method in the class hierarchy is executed once.
 
-## Different Sets of Arguments
+### Different Sets of Arguments
 
 ## Polymorphism
 
-## Demystifying the magic
+## Abstract Base Classes
+
+### Using an Abstract Base Class
+
+### Creating an Abstract Base Class
+
+### Demystifying the magic
 
 # Chapter 4
