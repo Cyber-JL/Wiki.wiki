@@ -177,9 +177,9 @@ Let's start with an initialization function on our `Point` class that requires t
         def reset(self):
             self.move(0, 0)
 
-   Constructing a Point
-   point = Point(3, 5)
-   print(point.x, point.y)
+    # Constructing a Point
+    point = Point(3, 5)
+    print(point.x, point.y)
 
 Now, the point can never go without a `y` coordinate. If we try to construct a point without including the proper initialization parameters, it will fail with a not enough arguments error similar to the one we received earlier when we forgot the `self` argument.
 
