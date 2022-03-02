@@ -578,4 +578,10 @@ Pay particular attention to this: the super call is not calling the method on th
 
 ### Demystifying the magic
 
-# Chapter 4
+# Chapter 4: Expecting the Unexpected
+## Raising exceptions
+### Raising an exception
+### The effects of an exception
+### Handling exceptions
+### The exception hierarchy
+### Defining our own exceptions
