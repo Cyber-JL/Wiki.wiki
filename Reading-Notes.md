@@ -567,21 +567,210 @@ First, call_me of Subclass calls super().call_me(), which happens to refer to Le
 Pay particular attention to this: the super call is not calling the method on the superclass of LeftSubclass (which is BaseClass). Rather, it is calling RightSubclass, even though it is not a direct parent of LeftSubclass! This is the next method, not the parent method. RightSubclass then calls BaseClass and the super calls have ensured each method in the class hierarchy is executed once.
 
 ### Different Sets of Arguments
+In the __init__ method for Friend, we were originally calling __init__ for both parent classes, with different sets of arguments:
+
+    Contact.__init__(self, name, email)
+    AddressHolder.__init__(self, street, city, state, code)
+How can we manage different sets of arguments when using super? We don't necessarily know which class super is going to try to initialize first. Even if we did, we need a way to pass the "extra" arguments so that subsequent calls to super, on other subclasses, receive the right arguments.
+Specifically, if the first call to super passes the name and email arguments to Contact.__init__, and Contact.__init__ then calls super, it needs to be able to pass the address-related arguments to the "next" method, which is AddressHolder.__init__.
+
+This is a problem whenever we want to call superclass methods with the same name, but with different sets of arguments. Most often, the only time you would want to call a superclass with a completely different set of arguments is in __init__, as we're doing here. Even with regular methods, though, we may want to add optional parameters that only make sense to one subclass or set of subclasses.
+
+Sadly, the only way to solve this problem is to plan for it from the beginning. We have to design our base class parameter lists to accept keyword arguments for any parameters that are not required by every subclass implementation. Finally, we must ensure the method freely accepts unexpected arguments and passes them on to its super call, in case they are necessary to later methods in the inheritance order.
+
+Python's function parameter syntax provides all the tools we need to do this, but it makes the overall code look cumbersome. Have a look at the proper version of the Friend multiple inheritance code:
+
+    class Contact:
+        all_contacts = []
+   
+        def __init__(self, name='', email='', **kwargs):
+            super().__init__(**kwargs)
+            self.name = name
+            self.email = email
+            self.all_contacts.append(self)
+
+    class AddressHolder:
+        def __init__(self, street='', city='', state='', code='', **kwargs):
+            super().__init__(**kwargs)
+            self.street = street
+            self.city = city
+            self.state = state
+            self.code = code
+
+    class Friend(Contact, AddressHolder):
+        def __init__(self, phone='', **kwargs):
+            super().__init__(**kwargs)
+            self.phone = phone
+
+We've changed all arguments to keyword arguments by giving them an empty string as a default value. We've also ensured that a **kwargs parameter is included to capture any additional parameters that our particular method doesn't know what to do with. It passes these parameters up to the next class with the super call.
 
 ## Polymorphism
+It is a fancy name describing a simple concept: different behaviors happen depending on which subclass is being used, without having to explicitly know what the subclass actually is. As an example, imagine a program that plays audio files. A media player might need to load an AudioFile object and then play it. We'd put a play() method on the object, which is responsible for decompressing or extracting the audio and routing it to the sound card and speakers. The act of playing an AudioFile could feasibly be as simple as:
+
+    audio_file.play()
+
+We can use inheritance with polymorphism to simplify the design. Each type of file can be represented by a different subclass of AudioFile, for example, WavFile, MP3File. Each of these would have a play() method, but that method would be implemented differently for each file to ensure the correct extraction procedure is followed. The media player object would never need to know which subclass of AudioFile it is referring to; it just calls play() and polymorphically lets the object take care of the actual details of playing. Let's look at a quick skeleton showing how this might look:
+
+    class AudioFile:
+        def __init__(self, filename):
+            if not filename.endswith(self.ext):
+                raise Exception("Invalid file format")
+
+            self.filename = filename
+
+    class MP3File(AudioFile):
+        ext = "mp3"
+        def play(self):
+            print("playing {} as mp3".format(self.filename))
+
+    class WavFile(AudioFile):
+        ext = "wav"
+        def play(self):
+            print("playing {} as wav".format(self.filename))
+
+    class OggFile(AudioFile):
+        ext = "ogg"
+        def play(self):
+            print("playing {} as ogg".format(self.filename))
+
+All audio files check to ensure that a valid extension was given upon initialization. But did you notice how the __init__ method in the parent class is able to access the ext class variable from different subclasses? That's polymorphism at work. If the filename doesn't end with the correct name, it raises an exception (exceptions will be covered in detail in the next chapter). The fact that AudioFile doesn't actually store a reference to the ext variable doesn't stop it from being able to access it on the subclass.
+
+In addition, each subclass of AudioFile implements play() in a different way (this example doesn't actually play the music; audio compression algorithms really deserve a separate book!). This is also polymorphism in action. The media player can use the exact same code to play a file, no matter what type it is; it doesn't care what subclass of AudioFile it is looking at. The details of decompressing the audio file are encapsulated. 
 
 ## Abstract Base Classes
+While duck typing is useful, it is not always easy to tell in advance if a class is going to fulfill the protocol you require. Therefore, Python introduced the idea of abstract base classes. Abstract base classes, or ABCs, define a set of methods and properties that a class must implement in order to be considered a duck-type instance of that class. The class can extend the abstract base class itself in order to be used as an instance of that class, but it must supply all the appropriate methods.
+
+In practice, it's rarely necessary to create new abstract base classes, but we may find occasions to implement instances of existing ABCs. We'll cover implementing ABCs first, and then briefly see how to create your own if you should ever need to.
 
 ### Using an Abstract Base Class
+Most of the abstract base classes that exist in the Python Standard Library live in the collections module. One of the simplest ones is the Container class. Let's inspect it in the Python interpreter to see what methods this class requires:
+
+    >>> from collections import Container
+    >>> Container.__abstractmethods__
+    frozenset(['__contains__'])
+
+So, the Container class has exactly one abstract method that needs to be implemented, __contains__. You can issue help(Container.__contains__) to see what the function signature should look like:
+
+    Help on method __contains__ in module _abcoll:__contains__(self, x) unbound _abcoll.Container method
+
+So, we see that __contains__ needs to take a single argument. Unfortunately, the help file doesn't tell us much about what that argument should be, but it's pretty obvious from the name of the ABC and the single method it implements that this argument is the value the user is checking to see if the container holds.
+
+This method is implemented by list, str, and dict to indicate whether or not a given value is in that data structure. However, we can also define a silly container that tells us whether a given value is in the set of odd integers:
+
+    class OddContainer:
+        def __contains__(self, x):
+            if not isinstance(x, int) or not x % 2:
+                return False
+            return True
+Now, we can instantiate an OddContainer object and determine that, even though we did not extend Container, the class is a Container object:
+
+    >>> from collections import Container
+    >>> odd_container = OddContainer()
+    >>> isinstance(odd_container, Container)
+    True
+    >>> issubclass(OddContainer, Container)
+    True
+And that is why duck typing is way more awesome than classical polymorphism. We can create is a relationships without the overhead of using inheritance (or worse, multiple inheritance).
 
 ### Creating an Abstract Base Class
+It's not necessary to have an abstract base class to enable duck typing. However, imagine we were creating a media player with third-party plugins. It is advisable to create an abstract base class in this case to document what API the third-party plugins should provide. The abc module provides the tools you need to do this, but I'll warn you in advance, this requires some of Python's most arcane concepts:
+
+    import abc
+
+    class MediaLoader(metaclass=abc.ABCMeta):
+        @abc.abstractmethod
+        def play(self):
+            pass
+
+        @abc.abstractproperty
+        def ext(self):
+            pass
+
+        @classmethod
+        def __subclasshook__(cls, C):
+            if cls is MediaLoader:
+                attrs = set(dir(C))
+                if set(cls.__abstractmethods__) <= attrs:
+                    return True
+
+            return NotImplemented
+
+The first weird thing is the metaclass keyword argument that is passed into the class where you would normally see the list of parent classes. This is a rarely used construct from the mystic art of metaclass programming. We won't be covering metaclasses in this book, so all you need to know is that by assigning the ABCMeta metaclass, you are giving your class superpower (or at least superclass) abilities.
+
+Next, we see the @abc.abstractmethod and @abc.abstractproperty constructs. These are Python decorators. For now, just know that by marking a method or property as being abstract, you are stating that any subclass of this class must implement that method or supply that property in order to be considered a proper member of the class.
+
+See what happens if you implement subclasses that do or don't supply those properties:
+
+    >>> class Wav(MediaLoader):
+    ...     pass
+    ...
+    >>> x = Wav()
+    Traceback (most recent call last):
+      File "<stdin>", line 1, in <module>
+    TypeError: Can't instantiate abstract class Wav with abstract methods ext, play
+    >>> class Ogg(MediaLoader):
+    ...     ext = '.ogg'
+    ...     def play(self):
+    ...         pass
+    ...
+    >>> o = Ogg()
+
+Since the Wav class fails to implement the abstract attributes, it is not possible to instantiate that class. The class is still a legal abstract class, but you'd have to subclass it to actually do anything. The Ogg class supplies both attributes, so it instantiates cleanly.
+
+Going back to the MediaLoader ABC, let's dissect that __subclasshook__ method. It is basically saying that any class that supplies concrete implementations of all the abstract attributes of this ABC should be considered a subclass of MediaLoader, even if it doesn't actually inherit from the MediaLoader class.
 
 ### Demystifying the magic
 
+        @classmethod
+        def __subclasshook__(cls, C):
+            if cls is MediaLoader:
+                attrs = set(dir(C))
+                if set(cls.__abstractmethods__) <= attrs:
+                    return True
+
+            return NotImplemented
+
+
+    @classmethod
+
+This decorator marks the method as a class method. It essentially says that the method can be called on a class instead of an instantiated object:
+
+    def __subclasshook__(cls, C):
+
+This defines the __subclasshook__ class method. This special method is called by the Python interpreter to answer the question, Is the class C a subclass of this class?
+
+        if cls is MediaLoader:
+
+We check to see if the method was called specifically on this class, rather than, say a subclass of this class. This prevents, for example, the Wav class from being thought of as a parent class of the Ogg class:
+
+            attrs = set(dir(C))
+
+All this line does is get the set of methods and properties that the class has, including any parent classes in its class hierarchy:
+
+            if set(cls.__abstractmethods__) <= attrs:
+
+This line uses set notation to see whether the set of abstract methods in this class have been supplied in the candidate class. Note that it doesn't check to see whether the methods have been implemented, just if they are there. Thus, it's possible for a class to be a subclass and yet still be an abstract class itself.
+
+      return True
+
+If all the abstract methods have been supplied, then the candidate class is a subclass of this class and we return True. The method can legally return one of the three values: True, False, or NotImplemented. True and False indicate that the class is or is not definitively a subclass of this class:
+
+      return NotImplemented
+
+If any of the conditionals have not been met (that is, the class is not MediaLoader or not all abstract methods have been supplied), then return NotImplemented. This tells the Python machinery to use the default mechanism (does the candidate class explicitly extend this class?) for subclass detection.
+
 # Chapter 4: Expecting the Unexpected
+
 ## Raising exceptions
+
+In principle, an exception is just an object.
+
 ### Raising an exception
+
 ### The effects of an exception
+
 ### Handling exceptions
+
 ### The exception hierarchy
+
 ### Defining our own exceptions
