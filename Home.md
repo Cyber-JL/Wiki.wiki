@@ -67,6 +67,13 @@
             * [Using an Abstract Base Class](https://github.com/jude-lindale/Wiki/wiki/Reading-Notes#using-an-abstract-base-class)
             * [Creating an Abstract Base Class](https://github.com/jude-lindale/Wiki/wiki/Reading-Notes#creating-an-abstract-base-class)
             * [Demystifying the magic](https://github.com/jude-lindale/Wiki/wiki/Reading-Notes#demystifying-the-magic)
+    * [Chap. 4 Expecting the Unexpected](https://github.com/jude-lindale/Wiki/wiki/Reading-Notes#chapter-4-expecting-the-unexpected)
+        * [Raising exceptions](https://github.com/jude-lindale/Wiki/wiki/Reading-Notes#raising-an-exception)
+            * [Raising an exception](https://github.com/jude-lindale/Wiki/wiki/Reading-Notes#raising-an-exception)
+            * [The effects of an exception](https://github.com/jude-lindale/Wiki/wiki/Reading-Notes#the-effects-of-an-exception)
+            * [Handling exceptions](https://github.com/jude-lindale/Wiki/wiki/Reading-Notes#handling-exceptions)
+            * [The exception hierarchy](https://github.com/jude-lindale/Wiki/wiki/Reading-Notes#the-exception-hierarchy)
+            * [Defining our own exceptions](https://github.com/jude-lindale/Wiki/wiki/Reading-Notes#defining-our-own-exceptions)
 
 ## Python
 * [Math Operations](https://github.com/jude-lindale/Wiki/wiki/Python#math-operations)
