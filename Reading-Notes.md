@@ -77,7 +77,7 @@ Classes in python look like:
          pass
 - class definition starts with `class` followed by a name (of our choice) identifying the class and is terminated with a colon
 
-## Adding Attributes
+### Adding Attributes
 We can set arbitrary attributes on an instantiated object using the dot notation:
 
     class Point:
@@ -100,7 +100,7 @@ returns:
     3 6
 This code creates an empty Point class with no data or behaviors. Then it creates two instances of that class and assigns each of those instances x and y coordinates to identify a point in two dimensions. All we need to do to assign a value to an attribute on an object is use the `<object>.<attribute> = <value>` syntax. This is sometimes referred to as dot notation. 
 
-## Making it do Something
+### Making it do Something
 Let's model a couple of actions on our Point class. We can start with a called reset that moves the point to the origin (the origin is the point where x and y are both zero).
 
     class Point:
@@ -117,14 +117,14 @@ returns:
 **A method in Python is formatted identically to a function. It starts with the keyword def followed by a space and the name of the method. This is followed by a set of parentheses containing the parameter list (we'll discuss that self parameter in just a moment), and terminated with a colon.** The next line is indented to contain the statements inside the method. These statements can be arbitrary Python code operating on the object itself and any parameters passed in as the method sees fit.
 
 
-## self
+### self
 The one difference between methods and normal functions is that all methods have one required argument. This argument is conventionally named `self`.
 
 The `self` argument to a method is simply a reference to the object that the method is being invoked on. We can access attributes and methods of that object as if it were any another object. This is exactly what we do inside the reset method when we set the x and y attributes of the self object.
 
 Notice that when we call the `p.reset()` method, we do not have to pass the `self` argument into it. Python automatically takes care of this for us. It knows we're calling a method on the `p` object, so it automatically passes that object to the method.
 
-## More Arguments
+### More Arguments
 We can include one that accepts another Point object as input and returns the distance between them:
 
     import math
@@ -161,7 +161,7 @@ The `calculate_distance` method uses the not-too-complex Pythagorean theorem to 
 
 The sample code at the end of the preceding example shows how to call a method with arguments: simply include the arguments inside the parentheses, and use the same dot notation to access the method. The test code calls each method and prints the results on the console. The `assert` function is a simple test tool; the program will bail if the statement after `assert` is `False` (or zero, empty, or `None`). In this case, we use it to ensure that the distance is the same regardless of which point called the other point's `calculate_distance` method.
 
-## Initializing the Object
+### Initializing the Object
 The Python initialization method is the same as any other method, except it has a special name, `__init__`. The leading and trailing double underscores mean this is a special method that the Python interpreter will treat as a special case.
 
 Let's start with an initialization function on our `Point` class that requires the user to supply `x` and `y` coordinates when the `Point` object is instantiated:
@@ -217,7 +217,7 @@ ex4.
 
     from database import Database, Query
 
-## Organizing the Modules
+### Organizing the Modules
 
 A **package** is a collection of modules in a folder. The name of the package is the name of the folder. All we need to do to tell Python that a folder is a package is place a (normally empty) file in the folder named `__init__.py`. If we forget this file, we won't be able to import modules from that folder.
 
@@ -234,7 +234,7 @@ Let's put our modules inside an `ecommerce` package in our working folder, which
                 square.py
                 stripe.py
 
-## Absolute Imports
+### Absolute Imports
 **Absolute imports** specify the complete path to the module, function, or path we want to import. If we need access to the `Product` class inside the `products` module, we could use any of these syntaxes to do an absolute import:
 
     import ecommerce.products
@@ -251,7 +251,7 @@ or
     product = products.Product()
 The import statements use the period operator to separate packages or modules.
 
-## Relative Imports
+### Relative Imports
 **Relative imports** are basically a way of saying find a class, function, or module as it is positioned relative to the current module. For example, if we are working in the `products` module and we want to import the `Database` class from the `database` module next to it, we could use a relative import:
 
     from .database import Database
