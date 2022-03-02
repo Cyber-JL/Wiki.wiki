@@ -32,6 +32,7 @@
 * [[Built-in Datastructures]]
 * [[Control Flow]]
 * [[Defining Functions]]
+* [[Reading Notes]]
 * [[Chap 1. Object-oriented Design]]
     * [Objects and Classes](https://github.com/jude-lindale/Wiki/wiki/Chap-1.-Object-oriented-Design#objects-and-classes)
     * [Data describes objects](https://github.com/jude-lindale/Wiki/wiki/Chap-1.-Object-oriented-Design#data-describes-objects)
