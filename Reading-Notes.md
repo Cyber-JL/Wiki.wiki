@@ -177,7 +177,7 @@ Let's start with an initialization function on our `Point` class that requires t
         def reset(self):
             self.move(0, 0)
 
-   # Constructing a Point
+   Constructing a Point
    point = Point(3, 5)
    print(point.x, point.y)
 
