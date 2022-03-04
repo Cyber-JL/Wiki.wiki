@@ -1,4 +1,17 @@
 ## [Create a Detection Rule](https://www.elastic.co/guide/en/security/current/rules-ui-create.html)
+### Configure Basic Rule Settings
+* About rule pane
+    * Name: the rules name
+    * Description: what the rule does
+    * Default Severity: severity level of alert created by the rule:
+        * Low: Alerts that are of interest but more or less not considered to be security incidents. Sometimes a combination of low severity alerts can indicate suspicious activity.
+        * Medium: Alerts that require investigation
+        * High: Alerts that require immediate investigation
+        * Critical: Alerts that indicate a high likelihood that a security incident occurred
+    * Risk score
+    * Tags
+### Advanced Rule Settings
+
 ***
 ## [Syntax](https://www.elastic.co/guide/en/elasticsearch/reference/8.0/eql-syntax.html#eql-syntax)
 ### Basic Syntax
