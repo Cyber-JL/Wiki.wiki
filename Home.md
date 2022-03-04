@@ -22,6 +22,8 @@
 
 [[Ethical Hacking]]
 
+[[## EQL]]
+
 ## Advanced Python
 * [[Python OOP Video 1,2,3,4]]
 * [[Object Slides]]
