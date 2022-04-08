@@ -2230,6 +2230,7 @@ class DictSorted(dict):
     def __iter__(self):
         '''for x in self syntax'''
         return self.ordered_keys.__iter__()
+
 The __new__ method creates a new dictionary and then puts an empty list on that object. We don't override __init__, as the default implementation works (actually, this is only true if we initialize an empty DictSorted object, which is standard behavior. If we want to support other variations of the dict constructor, which accept dictionaries or lists of tuples, we'd need to fix __init__ to also update our ordered_keys list). The two methods for setting items are very similar; they both update the list of keys, but only if the item hasn't been added before. We don't want duplicates in the list, but we can't use a set here; it's unordered!
 
 The keys, items, and values methods all return views onto the dictionary. The collections library provides three read-only View objects onto the dictionary; they use the __iter__ method to loop over the keys, and then use __getitem__ (which we didn't need to override) to retrieve the values. So, we only need to define our custom __iter__ method to make these three views work. You would think the superclass would create these views properly using polymorphism, but if we don't override these three methods, they don't return properly ordered views.
@@ -2238,28 +2239,29 @@ Finally, the __iter__ method is the really special one; it ensures that if we lo
 
 Let's look at a few of these methods in action, compared to a normal dictionary:
 
->>> ds = DictSorted()
->>> d = {}
->>> ds['a'] = 1
->>> ds['b'] = 2
->>> ds.setdefault('c', 3)
-3
->>> d['a'] = 1
->>> d['b'] = 2
->>> d.setdefault('c', 3)
-3
->>> for k,v in ds.items():
-...     print(k,v)
-...
-a 1
-b 2
-c 3
->>> for k,v in d.items():
-...     print(k,v)
-...
-a 1
-c 3
-b 2
+    >>> ds = DictSorted()
+    >>> d = {}
+    >>> ds['a'] = 1
+    >>> ds['b'] = 2
+    >>> ds.setdefault('c', 3)
+    3
+    >>> d['a'] = 1
+    >>> d['b'] = 2
+    >>> d.setdefault('c', 3)
+    3
+    >>> for k,v in ds.items():
+    ...     print(k,v)
+    ...
+    a 1
+    b 2
+    c 3
+    >>> for k,v in d.items():
+    ...     print(k,v)
+    ...
+    a 1
+    c 3
+    b 2
+
 Ah, our dictionary is sorted and the normal dictionary is not. Hurray!
 
 ### Queues
@@ -2269,13 +2271,17 @@ Queues are peculiar data structures because, like sets, their functionality can 
 Before we start our queues, however, consider the trusty list data structure. Python lists are the most advantageous data structure for many use cases:
 
 They support efficient random access to any element in the list
+
 They have strict ordering of elements
+
 They support the append operation efficiently
+
 They tend to be slow, however, if you are inserting elements anywhere but the end of the list (especially so if it's the beginning of the list). As we discussed in the section on sets, they are also slow for checking if an element exists in the list, and by extension, searching. Storing data in a sorted order or reordering the data can also be inefficient.
 
 Let's look at the three types of containers provided by the Python queue module.
 
-FIFO queues
+**FIFO queues**
+
 FIFO stands for First In First Out and represents the most commonly understood definition of the word "queue". Imagine a line of people standing in line at a bank or cash register. The first person to enter the line gets served first, the second person in line gets served second, and if a new person desires service, they join the end of the line and wait their turn.
 
 The Python Queue class is just like that. It is typically used as a sort of communication medium when one or more objects is producing data and one or more other objects is consuming the data in some way, probably at a different rate. Think of a messaging application that is receiving messages from the network, but can only display one message at a time to the user. The other messages can be buffered in a queue in the order they are received. FIFO queues are utilized a lot in such concurrent applications. (We'll talk more about concurrency in Chapter 12, Testing Object-oriented Programs.)
@@ -2286,72 +2292,75 @@ Queues have a very simple API. A Queue can have "infinite" (until the computer r
 
 The class also has methods to check whether the Queue is full() or empty() and there are a few additional methods to deal with concurrent access that we won't discuss here. Here is a interactive session demonstrating these principles:
 
->>> from queue import Queue
->>> lineup = Queue(maxsize=3)
->>> lineup.get(block=False)
-Traceback (most recent call last):
-  File "<ipython-input-5-a1c8d8492c59>", line 1, in <module>
-    lineup.get(block=False)
-  File "/usr/lib64/python3.3/queue.py", line 164, in get
-    raise Empty
-queue.Empty
->>> lineup.put("one")
->>> lineup.put("two")
->>> lineup.put("three")
->>> lineup.put("four", timeout=1)
-Traceback (most recent call last):
-  File "<ipython-input-9-4b9db399883d>", line 1, in <module>
-    lineup.put("four", timeout=1)
-  File "/usr/lib64/python3.3/queue.py", line 144, in put
-raise Full
-queue.Full
->>> lineup.full()
-True
->>> lineup.get()
-'one'
->>> lineup.get()
-'two'
->>> lineup.get()
-'three'
->>> lineup.empty()
-True
+    >>> from queue import Queue
+    >>> lineup = Queue(maxsize=3)
+    >>> lineup.get(block=False)
+    Traceback (most recent call last):
+      File "<ipython-input-5-a1c8d8492c59>", line 1, in <module>
+        lineup.get(block=False)
+      File "/usr/lib64/python3.3/queue.py", line 164, in get
+        raise Empty
+    queue.Empty
+    >>> lineup.put("one")
+    >>> lineup.put("two")
+    >>> lineup.put("three")
+    >>> lineup.put("four", timeout=1)
+    Traceback (most recent call last):
+      File "<ipython-input-9-4b9db399883d>", line 1, in <module>
+        lineup.put("four", timeout=1)
+      File "/usr/lib64/python3.3/queue.py", line 144, in put
+    raise Full
+    queue.Full
+    >>> lineup.full()
+    True
+    >>> lineup.get()
+    'one'
+    >>> lineup.get()
+    'two'
+    >>> lineup.get()
+    'three'
+    >>> lineup.empty()
+    True
+
 Underneath the hood, Python implements queues on top of the collections.deque data structure. Deques are advanced data structures that permits efficient access to both ends of the collection. It provides a more flexible interface than is exposed by Queue. I refer you to the Python documentation if you'd like to experiment more with it.
 
-LIFO queues
+**LIFO queues**
+
 LIFO (Last In First Out) queues are more frequently called stacks. Think of a stack of papers where you can only access the top-most paper. You can put another paper on top of the stack, making it the new top-most paper, or you can take the top-most paper away to reveal the one beneath it.
 
 Traditionally, the operations on stacks are named push and pop, but the Python queue module uses the exact same API as for FIFO queues: put() and get(). However, in a LIFO queue, these methods operate on the "top" of the stack instead of at the front and back of a line. This is an excellent example of polymorphism. If you look at the Queue source code in the Python standard library, you'll actually see that there is a superclass with subclasses for FIFO and LIFO queues that implement the few operations (operating on the top of a stack instead of front and back of a deque instance) that are critically different between the two.
 
 Here's an example of the LIFO queue in action:
 
->>> from queue import LifoQueue
->>> stack = LifoQueue(maxsize=3)
->>> stack.put("one")
->>> stack.put("two")
->>> stack.put("three")
->>> stack.put("four", block=False)
-Traceback (most recent call last):
-  File "<ipython-input-21-5473b359e5a8>", line 1, in <module>
-    stack.put("four", block=False)
-  File "/usr/lib64/python3.3/queue.py", line 133, in put
-    raise Full
-queue.Full
+    >>> from queue import LifoQueue
+    >>> stack = LifoQueue(maxsize=3)
+    >>> stack.put("one")
+    >>> stack.put("two")
+    >>> stack.put("three")
+    >>> stack.put("four", block=False)
+    Traceback (most recent call last):
+      File "<ipython-input-21-5473b359e5a8>", line 1, in <module>
+        stack.put("four", block=False)
+      File "/usr/lib64/python3.3/queue.py", line 133, in put
+        raise Full
+    queue.Full
 
->>> stack.get()
-'three'
->>> stack.get()
-'two'
->>> stack.get()
-'one'
->>> stack.empty()
-True
->>> stack.get(timeout=1)
-Traceback (most recent call last):
-  File "<ipython-input-26-28e084a84a10>", line 1, in <module>
-    stack.get(timeout=1)
-  File "/usr/lib64/python3.3/queue.py", line 175, in get
-    raise Empty
-queue.Empty
+    >>> stack.get()
+    'three'
+    >>> stack.get()
+    'two'
+    >>> stack.get()
+    'one'
+    >>> stack.empty()
+    True
+    >>> stack.get(timeout=1)
+    Traceback (most recent call last):
+      File "<ipython-input-26-28e084a84a10>", line 1, in <module>
+        stack.get(timeout=1)
+      File "/usr/lib64/python3.3/queue.py", line 175, in get
+        raise Empty
+    queue.Empty
+
 You might wonder why you couldn't just use the append() and pop() methods on a standard list. Quite frankly, that's probably what I would do. I rarely have occasion to use the LifoQueue class in production code. Working with the end of a list is an efficient operation; so efficient, in fact, that the LifoQueue uses a standard list under the hood!
 
 There are a couple of reasons that you might want to use LifoQueue instead of a list. The most important one is that LifoQueue supports clean concurrent access from multiple threads. If you need stack-like behavior in a concurrent setting, you should leave the list at home. Second, LifoQueue enforces the stack interface. You can't unwittingly insert a value to the wrong position in a LifoQueue, for example (although, as an exercise, you can work out how to do this completely wittingly).
@@ -2367,23 +2376,24 @@ Note that a priority queue will always return the most important element current
 
 This interactive session shows a priority queue in action, using tuples as weights to determine what order items are processed in:
 
->>> heap.put((3, "three"))
->>> heap.put((4, "four"))
->>> heap.put((1, "one") )
->>> heap.put((2, "two"))
->>> heap.put((5, "five"), block=False)
-Traceback (most recent call last):
-  File "<ipython-input-23-d4209db364ed>", line 1, in <module>
-    heap.put((5, "five"), block=False)
-  File "/usr/lib64/python3.3/queue.py", line 133, in put
-    raise Full
-Full
->>> while not heap.empty():
-    print(heap.get())
-(1, 'one')
-(2, 'two')
-(3, 'three')
-(4, 'four')
+    >>> heap.put((3, "three"))
+    >>> heap.put((4, "four"))
+    >>> heap.put((1, "one") )
+    >>> heap.put((2, "two"))
+    >>> heap.put((5, "five"), block=False)
+    Traceback (most recent call last):
+      File "<ipython-input-23-d4209db364ed>", line 1, in <module>
+        heap.put((5, "five"), block=False)
+      File "/usr/lib64/python3.3/queue.py", line 133, in put
+        raise Full
+    Full
+    >>> while not heap.empty():
+        print(heap.get())
+    (1, 'one')
+    (2, 'two')
+    (3, 'three')
+    (4, 'four')
+
 Priority queues are almost universally implemented using the heap data structure. Python's implementation utilizes the heapq module to effectively store a heap inside a normal list. I direct you to an algorithm and data-structure's textbook for more information on heaps, not to mention many other fascinating structures we haven't covered here. No matter what the data structure, you can use object-oriented principles to wrap relevant algorithms (behaviors), such as those supplied in the heapq module, around the data they are structuring in the computer's memory, just as the queue module has done on our behalf in the standard library.
 
 # Chapter 7: Python Object-oriented Shortcuts
@@ -2392,11 +2402,13 @@ Priority queues are almost universally implemented using the heap data structure
 
 There are numerous functions in Python that perform a task or calculate a result on certain types of objects without being methods on the underlying class. They usually abstract common calculations that apply to multiple types of classes. This is duck typing at its best; these functions accept objects that have certain attributes or methods, and are able to perform generic operations using those methods. Many, but not all, of these are special double underscore methods. We've used many of the built-in functions already, but let's quickly go through the important ones and pick up a few neat tricks along the way.
 
-The len() function
+**The len() function**
+
 The simplest example is the len() function, which counts the number of items in some kind of container object, such as a dictionary or list. You've seen it before:
 
->>> len([1,2,3,4])
-4
+    >>> len([1,2,3,4])
+    4
+
 Why don't these objects have a length property instead of having to call a function on them? Technically, they do. Most objects that len() will apply to have a method called __len__() that returns the same value. So len(myobj) seems to call myobj.__len__().
 
 Why should we use the len() function instead of the __len__ method? Obviously __len__ is a special double-underscore method, suggesting that we shouldn't call it directly. There must be an explanation for this. The Python developers don't make such design decisions lightly.
@@ -2407,69 +2419,76 @@ Another reason is maintainability. In the future, the Python developers may want
 
 There is one other extremely important and often overlooked reason for len() being an external function: backwards compatibility. This is often cited in articles as "for historical reasons", which is a mildly dismissive phrase that an author will use to say something is the way it is because a mistake was made long ago and we're stuck with it. Strictly speaking, len() isn't a mistake, it's a design decision, but that decision was made in a less object-oriented time. It has stood the test of time and has some benefits, so do get used to it.
 
-Reversed
+**Reversed**
+
 The reversed() function takes any sequence as input, and returns a copy of that sequence in reverse order. It is normally used in for loops when we want to loop over items from back to front.
 
 Similar to len, reversed calls the __reversed__() function on the class for the parameter. If that method does not exist, reversed builds the reversed sequence itself using calls to __len__ and __getitem__, which are used to define a sequence. We only need to override __reversed__ if we want to somehow customize or optimize the process:
 
-normal_list=[1,2,3,4,5]
+    normal_list=[1,2,3,4,5]
 
-class CustomSequence():
-    def __len__(self):
-        return 5
+    class CustomSequence():
+        def __len__(self):
+            return 5
 
 
-    def __getitem__(self, index):
-        return "x{0}".format(index)
+        def __getitem__(self, index):
+            return "x{0}".format(index)
 
-class FunkyBackwards():
+    class FunkyBackwards():
 
-    def __reversed__(self):
-        return "BACKWARDS!"
+        def __reversed__(self):
+            return "BACKWARDS!"
 
-for seq in normal_list, CustomSequence(), FunkyBackwards():
-    print("\n{}: ".format(seq.__class__.__name__), end="")
-    for item in reversed(seq):
-        print(item, end=", ")
+    for seq in normal_list, CustomSequence(), FunkyBackwards():
+        print("\n{}: ".format(seq.__class__.__name__), end="")
+        for item in reversed(seq):
+            print(item, end=", ")
+
 The for loops at the end print the reversed versions of a normal list, and instances of the two custom sequences. The output shows that reversed works on all three of them, but has very different results when we define __reversed__ ourselves:
 
-list: 5, 4, 3, 2, 1,
-CustomSequence: x4, x3, x2, x1, x0,
-FunkyBackwards: B, A, C, K, W, A, R, D, S, !,
+    list: 5, 4, 3, 2, 1,
+    CustomSequence: x4, x3, x2, x1, x0,
+    FunkyBackwards: B, A, C, K, W, A, R, D, S, !,
+
 When we reverse CustomSequence, the __getitem__ method is called for each item, which just inserts an x before the index. For FunkyBackwards, the __reversed__ method returns a string, each character of which is output individually in the for loop.
 
-NOTE
-The preceding two classes aren't very good sequences as they don't define a proper version of __iter__, so a forward for loop over them will never end.
+**Enumerate**
 
-Enumerate
 Sometimes, when we're looping over a container in a for loop, we want access to the index (the current position in the list) of the current item being processed. The for loop doesn't provide us with indexes, but the enumerate function gives us something better: it creates a sequence of tuples, where the first object in each tuple is the index and the second is the original item.
 
 This is useful if we need to use index numbers directly. Consider some simple code that outputs each of the lines in a file with line numbers:
 
-import sys
-filename = sys.argv[1]
+    import sys
+    filename = sys.argv[1]
 
-with open(filename) as file:
-    for index, line in enumerate(file):
-        print("{0}: {1}".format(index+1, line), end='')
+    with open(filename) as file:
+        for index, line in enumerate(file):
+            print("{0}: {1}".format(index+1, line), end='')
+
 Running this code using it's own filename as the input file shows how it works:
 
-1: import sys
-2: filename = sys.argv[1]
-3:
-4: with open(filename) as file:
-5:     for index, line in enumerate(file):
-6:         print("{0}: {1}".format(index+1, line), end='')
+    1: import sys
+    2: filename = sys.argv[1]
+    3:
+    4: with open(filename) as file:
+    5:     for index, line in enumerate(file):
+    6:         print("{0}: {1}".format(index+1, line), end='')
+
 The enumerate function returns a sequence of tuples, our for loop splits each tuple into two values, and the print statement formats them together. It adds one to the index for each line number, since enumerate, like all sequences, is zero-based.
 
 We've only touched on a few of the more important Python built-in functions. As you can see, many of them call into object-oriented concepts, while others subscribe to purely functional or procedural paradigms. There are numerous others in the standard library; some of the more interesting ones include:
 
 all and any, which accept an iterable object and return True if all, or any, of the items evaluate to true (such as a nonempty string or list, a nonzero number, an object that is not None, or the literal True).
 eval, exec, and compile, which execute string as code inside the interpreter. Be careful with these ones; they are not safe, so don't execute code an unknown user has supplied to you (in general, assume all unknown users are malicious, foolish, or both).
+
 hasattr, getattr, setattr, and delattr, which allow attributes on an object to be manipulated by their string names.
 zip, which takes two or more sequences and returns a new sequence of tuples, where each tuple contains a single value from each sequence.
+
 And many more! See the interpreter help documentation for each of the functions listed in dir(__builtins__).
-File I/O
+
+**File I/O**
+
 Our examples so far that touch the filesystem have operated entirely on text files without much thought to what is going on under the hood. Operating systems, however, actually represent files as a sequence of bytes, not text. We'll do a deep dive into the relationship between bytes and text in Chapter 8, Strings and Serialization. For now, be aware that reading textual data from a file is a fairly involved process. Python, especially Python 3, takes care of most of this work for us behind the scenes. Aren't we lucky?
 
 The concept of files has been around since long before anyone coined the term object-oriented programming. However, Python has wrapped the interface that operating systems provide in a sweet abstraction that allows us to work with file (or file-like, vis-á-vis duck typing) objects.
@@ -2478,18 +2497,16 @@ The open() built-in function is used to open a file and return a file object. Fo
 
 Of course, we don't always want to read files; often we want to write data to them! To open a file for writing, we need to pass a mode argument as the second positional argument, with a value of "w":
 
-contents = "Some file contents"
-file = open("filename", "w")
-file.write(contents)
-file.close()
+    contents = "Some file contents"
+    file = open("filename", "w")
+    file.write(contents)
+    file.close()
+
 We could also supply the value "a" as a mode argument, to append to the end of the file, rather than completely overwriting existing file contents.
 
 These files with built-in wrappers for converting bytes to text are great, but it'd be awfully inconvenient if the file we wanted to open was an image, executable, or other binary file, wouldn't it?
 
 To open a binary file, we modify the mode string to append 'b'. So, 'wb' would open a file for writing bytes, while 'rb' allows us to read them. They will behave like text files, but without the automatic encoding of text to bytes. When we read such a file, it will return bytes objects instead of str, and when we write to it, it will fail if we try to pass a text object.
-
-NOTE
-These mode strings for controlling how files are opened are rather cryptic and are neither pythonic nor object-oriented. However, they are consistent with virtually every other programming language out there. File I/O is one of the fundamental jobs an operating system has to handle, and all programming languages have to talk to the OS using the same system calls. Just be glad that Python returns a file object with useful methods instead of the integer that most major operating systems use to identify a file handle!
 
 Once a file is opened for reading, we can call the read, readline, or readlines methods to get the contents of the file. The read method returns the entire contents of the file as a str or bytes object, depending on whether there is 'b' in the mode. Be careful not to use this method without arguments on huge files. You don't want to find out what happens if you try to load that much data into memory!
 
@@ -2508,31 +2525,34 @@ The need to close files when we are finished with them can make our code quite u
 
 If we run dir on a file-like object, we see that it has two special methods named __enter__ and __exit__. These methods turn the file object into what is known as a context manager. Basically, if we use a special syntax called the with statement, these methods will be called before and after nested code is executed. On file objects, the __exit__ method ensures the file is closed, even if an exception is raised. We no longer have to explicitly manage the closing of the file. Here is what the with statement looks like in practice:
 
-with open('filename') as file:
-    for line in file:
-        print(line, end='')
+    with open('filename') as file:
+        for line in file:
+            print(line, end='')
+
 The open call returns a file object, which has __enter__ and __exit__ methods. The returned object is assigned to the variable named file by the as clause. We know the file will be closed when the code returns to the outer indentation level, and that this will happen even if an exception is raised.
 
 The with statement is used in several places in the standard library where startup or cleanup code needs to be executed. For example, the urlopen call returns an object that can be used in a with statement to clean up the socket when we're done. Locks in the threading module can automatically release the lock when the statement has been executed.
 
 Most interestingly, because the with statement can apply to any object that has the appropriate special methods, we can use it in our own frameworks. For example, remember that strings are immutable, but sometimes you need to build a string from multiple parts. For efficiency, this is usually done by storing the component strings in a list and joining them at the end. Let's create a simple context manager that allows us to construct a sequence of characters and automatically convert it to a string upon exit:
 
-class StringJoiner(list):
-    def __enter__(self):
-        return self
+    class StringJoiner(list):
+        def __enter__(self):
+            return self
 
-    def __exit__(self, type, value, tb):
-        self.result = "".join(self)
+        def __exit__(self, type, value, tb):
+            self.result = "".join(self)
+
 This code adds the two special methods required of a context manager to the list class it inherits from. The __enter__ method performs any required setup code (in this case, there isn't any) and then returns the object that will be assigned to the variable after as in the with statement. Often, as we've done here, this is just the context manager object itself. The __exit__ method accepts three arguments. In a normal situation, these are all given a value of None. However, if an exception occurs inside the with block, they will be set to values related to the type, value, and traceback for the exception. This allows the __exit__ method to do any cleanup code that may be required, even if an exception occurred. In our example, we take the irresponsible path and create a result string by joining the characters in the string, regardless of whether an exception was thrown.
 
 While this is one of the simplest context managers we could write, and its usefulness is dubious, it does work with a with statement. Have a look at it in action:
 
-import random, string
-with StringJoiner() as joiner:
-    for i in range(15):
-        joiner.append(random.choice(string.ascii_letters))
+    import random, string
+    with StringJoiner() as joiner:
+        for i in range(15):
+            joiner.append(random.choice(string.ascii_letters))
 
-print(joiner.result)
+    print(joiner.result)
+
 This code constructs a string of 15 random characters. It appends these to a StringJoiner using the append method it inherited from list. When the with statement goes out of scope (back to the outer indentation level), the __exit__ method is called, and the result attribute becomes available on the joiner object. We print this value to see a random string.
 
 ### An alternative to method overloading
@@ -2545,17 +2565,18 @@ However, method overloading is also useful when we want a method with the same n
 
 We've seen some of the possible ways to send arguments to methods and functions in previous examples, but now we'll cover all the details. The simplest function accepts no arguments. We probably don't need an example, but here's one for completeness:
 
-def no_args():
-    pass
+    def no_args():
+        pass
 Here's how it's called:
 
-no_args()
+    no_args()
+
 A function that does accept arguments will provide the names of those arguments in a comma-separated list. Only the name of each argument needs to be supplied.
 
 When calling the function, these positional arguments must be specified in order, and none can be missed or skipped. This is the most common way we've specified arguments in our previous examples:
 
-def mandatory_args(x, y, z):
-    pass
+    def mandatory_args(x, y, z):
+        pass
 To call it:
 
 mandatory_args("a string", a_variable, 5)
@@ -2566,47 +2587,47 @@ If we want to make an argument optional, rather than creating a second method wi
 
 Here's a function definition with default arguments:
 
-def default_arguments(x, y, z, a="Some String", b=False):
-    pass
+    def default_arguments(x, y, z, a="Some String", b=False):
+        pass
 The first three arguments are still mandatory and must be passed by the calling code. The last two parameters have default arguments supplied.
 
 There are several ways we can call this function. We can supply all arguments in order as though all the arguments were positional arguments:
 
-default_arguments("a string", variable, 8, "", True)
+    default_arguments("a string", variable, 8, "", True)
 Alternatively, we can supply just the mandatory arguments in order, leaving the keyword arguments to be assigned their default values:
 
-default_arguments("a longer string", some_variable, 14)
+    default_arguments("a longer string", some_variable, 14)
 We can also use the equals sign syntax when calling a function to provide values in a different order, or to skip default values that we aren't interested in. For example, we can skip the first keyword arguments and supply the second one:
 
-default_arguments("a string", variable, 14, b=True)
+    default_arguments("a string", variable, 14, b=True)
 Surprisingly, we can even use the equals sign syntax to mix up the order of positional arguments, so long as all of them are supplied:
 
->>> default_arguments(y=1,z=2,x=3,a="hi")
-3 1 2 hi False
+    >>> default_arguments(y=1,z=2,x=3,a="hi")
+    3 1 2 hi False
 With so many options, it may seem hard to pick one, but if you think of the positional arguments as an ordered list, and keyword arguments as sort of like a dictionary, you'll find that the correct layout tends to fall into place. If you need to require the caller to specify an argument, make it mandatory; if you have a sensible default, then make it a keyword argument. Choosing how to call the method normally takes care of itself, depending on which values need to be supplied, and which can be left at their defaults.
 
 One thing to take note of with keyword arguments is that anything we provide as a default argument is evaluated when the function is first interpreted, not when it is called. This means we can't have dynamically generated default values. For example, the following code won't behave quite as expected:
 
-number = 5
-def funky_function(number=number):
-    print(number)
+    number = 5
+    def funky_function(number=number):
+        print(number)
 
-number=6
-funky_function(8)
-funky_function()
-print(number)
+    number=6
+    funky_function(8)
+    funky_function()
+    print(number)
 If we run this code, it outputs the number 8 first, but then it outputs the number 5 for the call with no arguments. We had set the variable to the number 6, as evidenced by the last line of output, but when the function is called, the number 5 is printed; the default value was calculated when the function was defined, not when it was called.
 
 This is tricky with empty containers such as lists, sets, and dictionaries. For example, it is common to ask calling code to supply a list that our function is going to manipulate, but the list is optional. We'd like to make an empty list as a default argument. We can't do this; it will create only one list, when the code is first constructed:
 
->>> def hello(b=[]):
-...     b.append('a')
-...     print(b)
-...
->>> hello()
-['a']
->>> hello()
-['a', 'a']
+    >>> def hello(b=[]):
+    ...     b.append('a')
+    ...     print(b)
+    ...
+    >>> hello()
+    ['a']
+    >>> hello()
+    ['a', 'a']
 Whoops, that's not quite what we expected! The usual way to get around this is to make the default value None, and then use the idiom iargument = argument if argument else [] inside the method. Pay close attention!
 
 Variable argument lists
@@ -2614,118 +2635,118 @@ Default values alone do not allow us all the flexible benefits of method overloa
 
 For example, a function to accept a link or list of links and download the web pages could use such variadic arguments, or varargs. Instead of accepting a single value that is expected to be a list of links, we can accept an arbitrary number of arguments, where each argument is a different link. We do this by specifying the * operator in the function definition:
 
-def get_pages(*links):
-    for link in links:
-        #download the link with urllib
-        print(link)
+    def get_pages(*links):
+        for link in links:
+            #download the link with urllib
+            print(link)
 The *links parameter says "I'll accept any number of arguments and put them all in a list named links". If we supply only one argument, it'll be a list with one element; if we supply no arguments, it'll be an empty list. Thus, all these function calls are valid:
 
-get_pages()
-get_pages('http://www.archlinux.org')
-get_pages('http://www.archlinux.org',
-        'http://ccphillips.net/')
+    get_pages()
+    get_pages('http://www.archlinux.org')
+    get_pages('http://www.archlinux.org',
+            'http://ccphillips.net/')
 We can also accept arbitrary keyword arguments. These arrive into the function as a dictionary. They are specified with two asterisks (as in **kwargs) in the function declaration. This tool is commonly used in configuration setups. The following class allows us to specify a set of options with default values:
 
-class Options:
-    default_options = {
-            'port': 21,
-            'host': 'localhost',
-            'username': None,
-            'password': None,
-            'debug': False,
-            }
-    def __init__(self, **kwargs):
-        self.options = dict(Options.default_options)
-        self.options.update(kwargs)
+    class Options:
+        default_options = {
+                'port': 21,
+                'host': 'localhost',
+                'username': None,
+                'password': None,
+                'debug': False,
+                }
+        def __init__(self, **kwargs):
+            self.options = dict(Options.default_options)
+            self.options.update(kwargs)
 
-    def __getitem__(self, key):
-        return self.options[key]
+        def __getitem__(self, key):
+            return self.options[key]
 All the interesting stuff in this class happens in the __init__ method. We have a dictionary of default options and values at the class level. The first thing the __init__ method does is make a copy of this dictionary. We do that instead of modifying the dictionary directly in case we instantiate two separate sets of options. (Remember, class-level variables are shared between instances of the class.) Then, __init__ uses the update method on the new dictionary to change any non-default values to those supplied as keyword arguments. The __getitem__ method simply allows us to use the new class using indexing syntax. Here's a session demonstrating the class in action:
 
->>> options = Options(username="dusty", password="drowssap",
+    >>> options = Options(username="dusty", password="drowssap",
         debug=True)
->>> options['debug']
-True
->>> options['port']
-21
->>> options['username']
-'dusty'
+    >>> options['debug']
+    True    
+    >>> options['port']
+    21
+    >>> options['username']
+    'dusty'
 We're able to access our options instance using dictionary indexing syntax, and the dictionary includes both default values and the ones we set using keyword arguments.
 
 The keyword argument syntax can be dangerous, as it may break the "explicit is better than implicit" rule. In the preceding example, it's possible to pass arbitrary keyword arguments to the Options initializer to represent options that don't exist in the default dictionary. This may not be a bad thing, depending on the purpose of the class, but it makes it hard for someone using the class to discover what valid options are available. It also makes it easy to enter a confusing typo ("Debug" instead of "debug", for example) that adds two options where only one should have existed.
 
 Keyword arguments are also very useful when we need to accept arbitrary arguments to pass to a second function, but we don't know what those arguments will be. We saw this in action in Chapter 3, When Objects Are Alike, when we were building support for multiple inheritance. We can, of course, combine the variable argument and variable keyword argument syntax in one function call, and we can use normal positional and default arguments as well. The following example is somewhat contrived, but demonstrates the four types in action:
 
-import shutil
-import os.path
-def augmented_move(target_folder, *filenames,
-        verbose=False, **specific):
-    '''Move all filenames into the target_folder, allowing
+    import shutil
+    import os.path
+    def augmented_move(target_folder, *filenames,
+            verbose=False, **specific):
+        '''Move all filenames into the target_folder, allowing
     specific treatment of certain files.'''
 
-    def print_verbose(message, filename):
-        '''print the message only if verbose is enabled'''
-        if verbose:
-            print(message.format(filename))
+        def print_verbose(message, filename):
+            '''print the message only if verbose is enabled'''
+            if verbose:
+                print(message.format(filename))
 
-    for filename in filenames:
-        target_path = os.path.join(target_folder, filename)
-        if filename in specific:
-            if specific[filename] == 'ignore':
-                print_verbose("Ignoring {0}", filename)
-            elif specific[filename] == 'copy':
-                print_verbose("Copying {0}", filename)
-                shutil.copyfile(filename, target_path)
-        else:
-            print_verbose("Moving {0}", filename)
-            shutil.move(filename, target_path)
+        for filename in filenames:
+            target_path = os.path.join(target_folder, filename)
+            if filename in specific:
+                if specific[filename] == 'ignore':
+                    print_verbose("Ignoring {0}", filename)
+                elif specific[filename] == 'copy':
+                    print_verbose("Copying {0}", filename)
+                    shutil.copyfile(filename, target_path)
+            else:
+                print_verbose("Moving {0}", filename)
+                shutil.move(filename, target_path)
 This example will process an arbitrary list of files. The first argument is a target folder, and the default behavior is to move all remaining non-keyword argument files into that folder. Then there is a keyword-only argument, verbose, which tells us whether to print information on each file processed. Finally, we can supply a dictionary containing actions to perform on specific filenames; the default behavior is to move the file, but if a valid string action has been specified in the keyword arguments, it can be ignored or copied instead. Notice the ordering of the parameters in the function; first the positional argument is specified, then the *filenames list, then any specific keyword-only arguments, and finally, a **specific dictionary to hold remaining keyword arguments.
 
 We create an inner helper function, print_verbose, which will print messages only if the verbose key has been set. This function keeps code readable by encapsulating this functionality into a single location.
 
 In common cases, assuming the files in question exist, this function could be called as:
 
->>> augmented_move("move_here", "one", "two")
+    >>> augmented_move("move_here", "one", "two")
 This command would move the files one and two into the move_here directory, assuming they exist (there's no error checking or exception handling in the function, so it would fail spectacularly if the files or target directory didn't exist). The move would occur without any output, since verbose is False by default.
 
 If we want to see the output, we can call it with:
 
->>> augmented_move("move_here", "three", verbose=True)
-Moving three
+    >>> augmented_move("move_here", "three", verbose=True)
+    Moving three
 This moves one file named three, and tells us what it's doing. Notice that it is impossible to specify verbose as a positional argument in this example; we must pass a keyword argument. Otherwise, Python would think it was another filename in the *filenames list.
 
 If we want to copy or ignore some of the files in the list, instead of moving them, we can pass additional keyword arguments:
 
->>> augmented_move("move_here", "four", "five", "six",
+    >>> augmented_move("move_here", "four", "five", "six",
         four="copy", five="ignore")
 This will move the sixth file and copy the fourth, but won't display any output, since we didn't specify verbose. Of course, we can do that too, and keyword arguments can be supplied in any order:
 
->>> augmented_move("move_here", "seven", "eight", "nine",
-        seven="copy", verbose=True, eight="ignore")
-Copying seven
-Ignoring eight
-Moving nine
-Unpacking arguments
+    >>> augmented_move("move_here", "seven", "eight", "nine",
+            seven="copy", verbose=True, eight="ignore")
+    Copying seven
+    Ignoring eight
+    Moving nine
+    Unpacking arguments
 There's one more nifty trick involving variable arguments and keyword arguments. We've used it in some of our previous examples, but it's never too late for an explanation. Given a list or dictionary of values, we can pass those values into a function as if they were normal positional or keyword arguments. Have a look at this code:
 
-def show_args(arg1, arg2, arg3="THREE"):
-    print(arg1, arg2, arg3)
+    def show_args(arg1, arg2, arg3="THREE"):
+        print(arg1, arg2, arg3)
 
-some_args = range(3)
-more_args = {
-        "arg1": "ONE",
-        "arg2": "TWO"}
+    some_args = range(3)
+    more_args = {
+            "arg1": "ONE",
+            "arg2": "TWO"}
 
-print("Unpacking a sequence:", end=" ")
+    print("Unpacking a sequence:", end=" ")
 
-show_args(*some_args)
-print("Unpacking a dict:", end=" ")
+    show_args(*some_args)
+    print("Unpacking a dict:", end=" ")
 
-show_args(**more_args)
+    show_args(**more_args)
 Here's what it looks like when we run it:
 
-Unpacking a sequence: 0 1 2
-Unpacking a dict: ONE TWO THREE
+    Unpacking a sequence: 0 1 2
+    Unpacking a dict: ONE TWO THREE
 The function accepts three arguments, one of which has a default value. But when we have a list of three arguments, we can use the * operator inside a function call to unpack it into the three arguments. If we have a dictionary of arguments, we can use the ** syntax to unpack it as a collection of keyword arguments.
 
 This is most often useful when mapping information that has been collected from user input or from an outside source (for example, an Internet page or a text file) to a function or method call.
@@ -2738,70 +2759,70 @@ Programming languages that overemphasize object-oriented principles tend to frow
 
 In Python, we don't need to wrap such methods in an object, because functions already are objects! We can set attributes on functions (though this isn't a common activity), and we can pass them around to be called at a later date. They even have a few special properties that can be accessed directly. Here's yet another contrived example:
 
-def my_function():
-    print("The Function Was Called")
-my_function.description = "A silly function"
+    def my_function():
+        print("The Function Was Called")
+    my_function.description = "A silly function"
 
-def second_function():
-    print("The second was called")
-second_function.description = "A sillier function."
+    def second_function():
+        print("The second was called")
+    second_function.description = "A sillier function."
 
-def another_function(function):
-    print("The description:", end=" ")
-    print(function.description)
-    print("The name:", end=" ")
-    print(function.__name__)
-    print("The class:", end=" ")
-    print(function.__class__)
-    print("Now I'll call the function passed in")
-    function()
+    def another_function(function):
+        print("The description:", end=" ")
+        print(function.description)
+        print("The name:", end=" ")
+        print(function.__name__)
+        print("The class:", end=" ")
+        print(function.__class__)
+        print("Now I'll call the function passed in")
+        function()
 
-another_function(my_function)
-another_function(second_function)
+    another_function(my_function)
+    another_function(second_function)
 If we run this code, we can see that we were able to pass two different functions into our third function, and get different output for each one:
 
-The description: A silly function
-The name: my_function
-The class: <class 'function'>
-Now I'll call the function passed in
-The Function Was Called
-The description: A sillier function.
-The name: second_function
-The class: <class 'function'>
-Now I'll call the function passed in
-The second was called
+    The description: A silly function
+    The name: my_function
+    The class: <class 'function'>
+    Now I'll call the function passed in
+    The Function Was Called
+    The description: A sillier function.
+    The name: second_function
+    The class: <class 'function'>
+    Now I'll call the function passed in
+    The second was called
 We set an attribute on the function, named description (not very good descriptions, admittedly). We were also able to see the function's __name__ attribute, and to access its class, demonstrating that the function really is an object with attributes. Then we called the function by using the callable syntax (the parentheses).
 
 The fact that functions are top-level objects is most often used to pass them around to be executed at a later date, for example, when a certain condition has been satisfied. Let's build an event-driven timer that does just this:
 
-import datetime
-import time
+    import datetime
+    import time
 
-class TimedEvent:
-    def __init__(self, endtime, callback):
-        self.endtime = endtime
-        self.callback = callback
+    class TimedEvent:
+        def __init__(self, endtime, callback):
+            self.endtime = endtime
+            self.callback = callback
 
-    def ready(self):
-        return self.endtime <= datetime.datetime.now()
+        def ready(self):
+            return self.endtime <= datetime.datetime.now()
 
-class Timer:
-    def __init__(self):
-        self.events = []
+    class Timer:
+        def __init__(self):
+            self.events = []
 
-    def call_after(self, delay, callback):
-        end_time = datetime.datetime.now() + \
-                datetime.timedelta(seconds=delay)
+        def call_after(self, delay, callback):
+            end_time = datetime.datetime.now() + \
+                    datetime.timedelta(seconds=delay)
                 
-        self.events.append(TimedEvent(end_time, callback))
+            self.events.append(TimedEvent(end_time, callback))
 
-    def run(self):
-        while True:
-            ready_events = (e for e in self.events if e.ready())
-            for event in ready_events:
-                event.callback(self)
-                self.events.remove(event)
-            time.sleep(0.5)
+        def run(self):
+            while True:
+                ready_events = (e for e in self.events if e.ready())
+                for event in ready_events:
+                    event.callback(self)
+                    self.events.remove(event)
+                time.sleep(0.5)
 In production, this code should definitely have extra documentation using docstrings! The call_after method should at least mention that the delay parameter is in seconds, and that the callback function should accept one argument: the timer doing the calling.
 
 We have two classes here. The TimedEvent class is not really meant to be accessed by other classes; all it does is store endtime and callback. We could even use a tuple or namedtuple here, but as it is convenient to give the object a behavior that tells us whether or not the event is ready to run, we use a class instead.
@@ -2814,79 +2835,79 @@ The important things to note here are the lines that touch callback functions. T
 
 Here's a set of callbacks that test the timer:
 
-from timer import Timer
-import datetime
+    from timer import Timer
+    import datetime
 
-def format_time(message, *args):
-    now = datetime.datetime.now().strftime("%I:%M:%S")
-    print(message.format(*args, now=now))
+    def format_time(message, *args):
+        now = datetime.datetime.now().strftime("%I:%M:%S")
+        print(message.format(*args, now=now))
 
-def one(timer):
-    format_time("{now}: Called One")
+    def one(timer):
+        format_time("{now}: Called One")
 
-def two(timer):
-    format_time("{now}: Called Two")
+    def two(timer):
+        format_time("{now}: Called Two")
 
-def three(timer):
-    format_time("{now}: Called Three")
+    def three(timer):
+        format_time("{now}: Called Three")
 
-class Repeater:
-    def __init__(self):
-        self.count = 0
-    def repeater(self, timer):
-        format_time("{now}: repeat {0}", self.count)
-        self.count += 1
-        timer.call_after(5, self.repeater)
+    class Repeater:
+        def __init__(self):
+            self.count = 0
+        def repeater(self, timer):
+            format_time("{now}: repeat {0}", self.count)
+            self.count += 1
+           timer.call_after(5, self.repeater)
 
-timer = Timer()
-timer.call_after(1, one)
-timer.call_after(2, one)
-timer.call_after(2, two)
-timer.call_after(4, two)
-timer.call_after(3, three)
-timer.call_after(6, three)
-repeater = Repeater()
-timer.call_after(5, repeater.repeater)
-format_time("{now}: Starting")
-timer.run()
+    timer = Timer()
+    timer.call_after(1, one)
+    timer.call_after(2, one)
+    timer.call_after(2, two)
+    timer.call_after(4, two)
+    timer.call_after(3, three)
+    timer.call_after(6, three)
+    repeater = Repeater()
+    timer.call_after(5, repeater.repeater)
+    format_time("{now}: Starting")
+    timer.run()
 This example allows us to see how multiple callbacks interact with the timer. The first function is the format_time function. It uses the string format method to add the current time to the message, and illustrates variable arguments in action. The format_time method will accept any number of positional arguments, using variable argument syntax, which are then forwarded as positional arguments to the string's format method. After this, we create three simple callback methods that simply output the current time and a short message telling us which callback has been fired.
 
 The Repeater class demonstrates that methods can be used as callbacks too, since they are really just functions. It also shows why the timer argument to the callback functions is useful: we can add a new timed event to the timer from inside a presently running callback. We then create a timer and add several events to it that are called after different amounts of time. Finally, we start the timer running; the output shows that events are run in the expected order:
 
-02:53:35: Starting
-02:53:36: Called One
-02:53:37: Called One
-02:53:37: Called Two
-02:53:38: Called Three
-02:53:39: Called Two
-02:53:40: repeat 0
-02:53:41: Called Three
-02:53:45: repeat 1
-02:53:50: repeat 2
-02:53:55: repeat 3
-02:54:00: repeat 4
+    02:53:35: Starting
+    02:53:36: Called One
+    02:53:37: Called One
+    02:53:37: Called Two
+    02:53:38: Called Three
+    02:53:39: Called Two
+    02:53:40: repeat 0
+    02:53:41: Called Three
+    02:53:45: repeat 1
+    02:53:50: repeat 2
+    02:53:55: repeat 3
+    02:54:00: repeat 4
 Python 3.4 introduces a generic event-loop architecture similar to this. We'll be discussing it later in Chapter 13, Concurrency.
 
 Using functions as attributes
 One of the interesting effects of functions being objects is that they can be set as callable attributes on other objects. It is possible to add or change a function to an instantiated object:
 
-class A:
-    def print(self):
-        print("my class is A")
+    class A:
+        def print(self):
+            print("my class is A")
 
-def fake_print():
-    print("my class is not A")
+    def fake_print():
+        print("my class is not A")
 
-a = A()
-a.print()
-a.print = fake_print
-a.print()
+    a = A()
+    a.print()
+    a.print = fake_print
+    a.print()
 This code creates a very simple class with a print method that doesn't tell us anything we didn't know. Then we create a new function that tells us something we don't believe.
 
 When we call print on an instance of the A class, it behaves as expected. If we then set the print method to point at a new function, it tells us something different:
 
-my class is A
-my class is not A
+    my class is A
+    my class is not A
 It is also possible to replace methods on classes instead of objects, although in that case we have to add the self argument to the parameter list. This will change the method for all instances of that object, even ones that have already been instantiated. Obviously, replacing methods like this can be both dangerous and confusing to maintain. Somebody reading the code will see that a method has been called and look up that method on the original class. But the method on the original class is not the one that was called. Figuring out what really happened can become a tricky, frustrating debugging session.
 
 It does have its uses though. Often, replacing or adding methods at run time (called monkey-patching) is used in automated testing. If testing a client-server application, we may not want to actually connect to the server while testing the client; this may result in accidental transfers of funds or embarrassing test e-mails being sent to real people. Instead, we can set up our test code to replace some of the key methods on the object that sends requests to the server, so it only records that the methods have been called.
@@ -2898,21 +2919,21 @@ Just as functions are objects that can have attributes set on them, it is possib
 
 Any object can be made callable by simply giving it a __call__ method that accepts the required arguments. Let's make our Repeater class, from the timer example, a little easier to use by making it a callable:
 
-class Repeater:
-    def __init__(self):
-        self.count = 0
+    class Repeater:
+        def __init__(self):
+            self.count = 0
 
 
-    def __call__(self, timer):
-        format_time("{now}: repeat {0}", self.count)
-        self.count += 1
+        def __call__(self, timer):
+            format_time("{now}: repeat {0}", self.count)
+            self.count += 1
 
-        timer.call_after(5, self)
+            timer.call_after(5, self)
 
-timer = Timer()
+    timer = Timer()
 
-timer.call_after(5, Repeater())
-format_time("{now}: Starting")
-timer.run()
+    timer.call_after(5, Repeater())
+    format_time("{now}: Starting")
+    timer.run()
 This example isn't much different from the earlier class; all we did was change the name of the repeater function to __call__ and pass the object itself as a callable. Note that when we make the call_after call, we pass the argument Repeater(). Those two parentheses are creating a new instance of the class; they are not explicitly calling the class. This happens later, inside the timer. If we want to execute the __call__ method on a newly instantiated object, we'd use a rather odd syntax: Repeater()(). The first set of parentheses constructs the object; the second set executes the __call__ method. If we find ourselves doing this, we may not be using the correct abstraction. Only implement the __call__ function on an object if the object is meant to be treated like a function.
 
