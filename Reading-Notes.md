@@ -774,3 +774,36 @@ In principle, an exception is just an object.
 ### The exception hierarchy
 
 ### Defining our own exceptions
+
+# Chapter 5: When to Use Object-oriented Programming
+
+### Treat objects as objects
+
+### Adding behavior to class data with properties
+
+### Manager objects 
+
+# Chapter 6: Python Data Structures
+
+### Empty objects
+
+### Tuples and named tuples
+
+### Dictionaries
+
+### Lists
+
+### Sets
+
+### Extending built-ins
+
+### Queues
+
+# Chapter 7: Python Object-oriented Shortcuts
+
+### Python built-in functions
+
+### An alternative to method overloading
+
+### Functions are objects too
+
