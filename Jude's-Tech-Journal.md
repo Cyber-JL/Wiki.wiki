@@ -71,6 +71,7 @@
             * [Handling exceptions](https://github.com/jude-lindale/Wiki/wiki/Reading-Notes#handling-exceptions)
             * [The exception hierarchy](https://github.com/jude-lindale/Wiki/wiki/Reading-Notes#the-exception-hierarchy)
             * [Defining our own exceptions](https://github.com/jude-lindale/Wiki/wiki/Reading-Notes#defining-our-own-exceptions)
+    * [Chap. 5 Expecting the Unexpected](https://github.com/jude-lindale/Wiki/wiki/Reading-Notes#chapter-5-When-to-Use-Object-oriented-Programming)
 
 ## Python
 * [Math Operations](https://github.com/jude-lindale/Wiki/wiki/Python#math-operations)
