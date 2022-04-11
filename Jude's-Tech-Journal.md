@@ -34,9 +34,9 @@
     * [Chap 2. Objects in Python](https://github.com/jude-lindale/Wiki/wiki/Reading-Notes#chapter-2-objects-in-python)
     * [Chap 3. When Objects Are Alike](https://github.com/jude-lindale/Wiki/wiki/Reading-Notes#chapter-3-when-objects-are-alike)
     * [Chap. 4 Expecting the Unexpected](https://github.com/jude-lindale/Wiki/wiki/Reading-Notes#chapter-4-expecting-the-unexpected)
-    * [Chap. 5 Expecting the Unexpected](https://github.com/jude-lindale/Wiki/wiki/Reading-Notes#chapter-5-When-to-Use-Object-oriented-Programming)
-    * [Chap. 6 Expecting the Unexpected](https://github.com/jude-lindale/Wiki/wiki/Reading-Notes#chapter-6-Python-Data-Structures)
-    * [Chap. 7 Expecting the Unexpected](https://github.com/jude-lindale/Wiki/wiki/Reading-Notes#chapter-7-Python-Object-oriented-Shortcuts)
+    * [Chap. 5 When to Use Object-oriented Programming](https://github.com/jude-lindale/Wiki/wiki/Reading-Notes#chapter-5-When-to-Use-Object-oriented-Programming)
+    * [Chap. 6 Python Data Structures](https://github.com/jude-lindale/Wiki/wiki/Reading-Notes#chapter-6-Python-Data-Structures)
+    * [Chap. 7 Python Object-oriented Shortcuts](https://github.com/jude-lindale/Wiki/wiki/Reading-Notes#chapter-7-Python-Object-oriented-Shortcuts)
 
 ## Python
 * [Math Operations](https://github.com/jude-lindale/Wiki/wiki/Python#math-operations)
