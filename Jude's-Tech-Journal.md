@@ -37,6 +37,7 @@
     * [Chap. 5 When to Use Object-oriented Programming](https://github.com/jude-lindale/Wiki/wiki/Reading-Notes#chapter-5-When-to-Use-Object-oriented-Programming)
     * [Chap. 6 Python Data Structures](https://github.com/jude-lindale/Wiki/wiki/Reading-Notes#chapter-6-Python-Data-Structures)
     * [Chap. 7 Python Object-oriented Shortcuts](https://github.com/jude-lindale/Wiki/wiki/Reading-Notes#chapter-7-Python-Object-oriented-Shortcuts)
+    * [Chap. 9 Iterator Pattern](https://github.com/jude-lindale/Wiki/wiki/Reading-Notes#chapter-9-iterator-Pattern)
 
 ## Python
 * [Math Operations](https://github.com/jude-lindale/Wiki/wiki/Python#math-operations)
