@@ -2937,3 +2937,15 @@ Any object can be made callable by simply giving it a __call__ method that accep
     timer.run()
 This example isn't much different from the earlier class; all we did was change the name of the repeater function to __call__ and pass the object itself as a callable. Note that when we make the call_after call, we pass the argument Repeater(). Those two parentheses are creating a new instance of the class; they are not explicitly calling the class. This happens later, inside the timer. If we want to execute the __call__ method on a newly instantiated object, we'd use a rather odd syntax: Repeater()(). The first set of parentheses constructs the object; the second set executes the __call__ method. If we find ourselves doing this, we may not be using the correct abstraction. Only implement the __call__ function on an object if the object is meant to be treated like a function.
 
+# Chapter 9: Iterator Pattern
+
+### Design patterns in brief
+
+### Iterators
+
+### Comprehensions
+
+### Generators
+
+### Corourtines
+
