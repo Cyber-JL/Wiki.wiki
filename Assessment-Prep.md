@@ -12,9 +12,10 @@
 - test the network by `ping -c 1 google.com`
 - allow http through firewall `firewall-cmd --permanent --add-port=80/tcp`
 - allow ssh through firewall `firewall-cmd --permanent --add-port=22(either /tcp, /ssh, /scp)`
+- `firewall-cmd --permanent --add-port=443/tcp`
 - Reload firewall config: `firewall-cmd --reload`
 - Verify that firewall is open: `firewall-cmd --query-port=80/tcp`
-- install sshd `yuminstall -y sshd`
+- install sshd `yum install -y sshd`
 - Enable httpd: `systemctl enable sshd`
 - Start the httpd service: `systemctl start sshd`
 - Let's check the current Apache status: `systemctl status sshd`
@@ -54,8 +55,3 @@
     - Find SSLCertificateFile and make sure the path and filename match your certificate file
     - Find SSLCertificateKeyFile and make sure the path and filename match your key file
     - Save file
-- on both machines Update firewall to allow port 443 - reload firewall
-    - `firewall-cmd --permanent --add-port=443/tcp`
-    - `firewall-cmd --reload`
-- restart httpd
-    - `systemctl restart httpd`
