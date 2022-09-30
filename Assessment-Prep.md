@@ -3,7 +3,8 @@
 ## Both
 - check that the network adapter is set to bridged
 - power on both machines and run through basic setup
-- to setup a network connection on each machine run `nmtui` and set to automatic
+- run `dhclient`
+- Us the ip from previous command and put in `nmtui` 
 - As root
 - run `useradd jude` which created a profile, 
 - Then `passwd [password]` which put a password for the user
