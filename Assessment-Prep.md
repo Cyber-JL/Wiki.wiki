@@ -3,8 +3,8 @@
 ## Both
 - check that the network adapter is set to bridged
 - power on both machines and run through basic setup
-- run `dhclient`
-- Us the ip from previous command and put in `nmtui` 
+- Run `nmtui` and under network press space over 'automatically connect
+- run `systemctl restart network' 
 - As root
 - run `useradd jude` which created a profile, 
 - Then `passwd [password]` which put a password for the user
