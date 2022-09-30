@@ -8,7 +8,7 @@
 - As root
 - run `useradd jude` which created a profile, 
 - Then `passwd jude [password]` which put a password for the user
-- Then `usermod -aG wheel` jude which added the user to the wheel group.
+- Then `usermod -aG wheel jude` which added the user to the wheel group.
 - test the network by `ping -c 1 google.com`
 - allow http through firewall `firewall-cmd --permanent --add-port=80/tcp`
 - allow ssh through firewall `firewall-cmd --permanent --add-port=22(either /tcp, /ssh, /scp)`
