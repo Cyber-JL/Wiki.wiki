@@ -38,11 +38,11 @@
 
 ## Server
 - create cert request `openssl req -newkey rsa:2048 -keyout websrv.key -out websrv.csr`
-- send csr file to CA `scp foobar.txt your_username@remotehost.edu:/some/remote/directory`
+- send csr file to CA `scp websrv.csr your_username@remotehost.edu:/some/remote/directory`
 
 ## CA
 - sign cert `openssl ca -out websrv.crt -infiles websrv.csr`
-- send signed cert back `scp foobar.txt your_username@remotehost.edu:/some/remote/directory`
+- send signed cert back `scp websrv.csr your_username@remotehost:/etc/pki/CA`
 
 
 # HTTPS
