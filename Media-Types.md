@@ -17,3 +17,5 @@ A MIME type is a textual label, represented as a primary object type and a speci
 - An Apple QuickTime movie would be video/quicktime.
 
 - A Microsoft PowerPoint presentation would be application/vnd.ms-powerpoint.
+
+[URIs](https://github.com/jude-lindale/Wiki/wiki/URIs)
