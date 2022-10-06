@@ -2,12 +2,12 @@
 
 [[Resources]]
 
-[[Media Types]]
-
-[[URIs]]
-
-[[URLs]]
-
-[[URNs]]
-
 [[Transactions]]
+
+[[Messages]]
+
+[[Connections]]
+
+[[Protocol Versions]]
+
+[[Architechural Concepts of the Web]]
