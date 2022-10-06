@@ -34,19 +34,20 @@ You can find below my script for configuring SSH keys, and password less login:
 
 
     # Creating user
-    username=$1
-    useradd -m -d /home/$1 -s /bin/bash $1
-    mkdir -p /home/$1/.ssh
+    echo Create user name?
+    read USERNAME
+    sudo useradd -m -d /home/$USERNAME -s /bin/bash $USERNAME
+    sudo mkdir /home/$USERNAME/.sh
 
     # copying SSH keys
-    touch /home/$1/.ssh/authorized_keys
-    cat ../public-keys/id_rsa.pub >> /home/$1/.ssh/authorized_keys
+    touch /home/$USERNAME/.ssh/authorized_keys
+    cat ../public-keys/id_rsa.pub >> /home/$USERNAME/.ssh/authorized_keys
 
     # Configuring access settings
-    chmod 700 /home/$1/.ssh
-    chmod 600 /home/$1/.ssh/authorized_keys
-    chown -R $1:$1 /home/$1/.ssh
-    chown -R $1:$1 /home/$1
+    chmod 700 /home/$USERNAME/.ssh
+    chmod 600 /home/$USERNAME/.ssh/authorized_keys
+    chown -R $USERNAME:$USERNAME /home/$USERNAME/.ssh
+    chown -R $USERNAME:$USERNAME /home/$USERNAME
 
     # Disable Root SSH
     # Note this will work for both CentOS and Ubuntu
