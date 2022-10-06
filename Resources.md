@@ -5,3 +5,5 @@ resources don’t have to be static files. Resources can also be software progra
 ![](https://learning.oreilly.com/api/v2/epubs/urn:orm:book:1565925092/files/httpatomoreillycomsourceoreillyimages96828.png)
 
 A resource is any kind of content source. A file containing your company’s sales forecast spreadsheet is a resource. A web gateway to scan your local public library’s shelves is a resource. An Internet search engine is a resource.
+
+[Media Types](https://github.com/jude-lindale/Wiki/wiki/Media-Types)
