@@ -29,7 +29,7 @@ Use the `git` command like this (for cloning, pushing, pulling, etc..):
 You can find below my script for configuring SSH keys, and password less login:
 
     # secure-ssh.sh
-    # author Mohammed
+    # author Jude
     # You have to run the script from where the script is located at
 
 
