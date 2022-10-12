@@ -33,16 +33,16 @@
 > Kibana can be installed by runnuig:
     ansible-galaxy install geerlingguy.kibana -p roles/
 > Create kibana.yml with the following content:
-- name: Kibana SYS265
-  hosts: kibana
-  become: true
-  roles:
-  - geerlingguy.kibana
-  tasks:
-  - name: Adding Firewall rules
-    command: firewall-cmd --add-service=http --permanent
-    command: firewall-cmd --add-port=5601/tcp --permanent
-  - name: Reloading the Firewall
-    command: firewall-cmd --reload
+    - name: Kibana SYS265
+      hosts: kibana
+      become: true
+      roles:
+        - geerlingguy.kibana
+      tasks:
+      - name: Adding Firewall rules
+        command: firewall-cmd --add-service=http --permanent
+        command: firewall-cmd --add-port=5601/tcp --permanent
+     - name: Reloading the Firewall
+        command: firewall-cmd --reload
 
 
