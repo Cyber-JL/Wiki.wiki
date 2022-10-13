@@ -1,5 +1,4 @@
 ## Course Journal
-* [[FOR-210-01]]
 
 * [[FOR-240-02]]
 
