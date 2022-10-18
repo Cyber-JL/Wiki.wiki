@@ -68,17 +68,20 @@ Rerun the playbook to see if wsk01 can be successfully pinged
 Within the roles directory on deployer@controler01-jude we want to add a playbook called windows_software.yml which should contain the following:
 
 
-- name: install windows applications
-  hosts: windows
-  tasks:
-    - name: Install Firefox and 7zip and notepadplusplus.install
-      win_chocolatey:
-         name:
-         - firefox
-         - 7zip
-         - notepadplusplus.install
-         state: present
+    - name: install windows applications
+      hosts: windows
+      tasks:
+        - name: Install Firefox and 7zip and notepadplusplus.install
+          win_chocolatey:
+             name:
+             - firefox
+             - 7zip
+             - notepadplusplus.install
+             state: present
 
+We then run the playbook to install firefox, 7zip, and notepad++ on to wsk01 and mgmt01 using the following command:
+
+    ansible-playbook -i inventory.txt roles/windows_software.yml -u jude.lindale-adm@jude.local --ask-pass
 
 
 
