@@ -68,6 +68,19 @@ Rerun the playbook to see if wsk01 can be successfully pinged
 Within the roles directory on deployer@controler01-jude we want to add a playbook called windows_software.yml which should contain the following:
 
 
+- name: install windows applications
+  hosts: windows
+  tasks:
+    - name: Install Firefox and 7zip and notepadplusplus.install
+      win_chocolatey:
+         name:
+         - firefox
+         - 7zip
+         - notepadplusplus.install
+         state: present
+
+
+
 
 
 
