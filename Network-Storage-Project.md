@@ -78,7 +78,11 @@ We will leave mfsmaster.cfg as is.
 
       yum install moosefs-chunkserver
 
-- Configure the chunkserver:
+- prepare basic configuration files for the mfschunkserver:
+
+      cd /etc/mfs
+      cp mfschunkserver.cfg.sample mfschunkserver.cfg
+      cp mfshdd.cfg.sample mfshdd.cfg
 
 
 
