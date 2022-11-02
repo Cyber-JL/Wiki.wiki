@@ -6,7 +6,7 @@
      - moose2 IP: 10.0.5.16/24
    - 2 Chunk servers with 2HDDs or 2 Partitions (moose3 & moose4)
       - moose3 IP: 10.0.5.17/24
-      - moose4 IP: 10.0.5.18/25
+      - moose4 IP: 10.0.5.18/24
 - A working DNS
 
 # Installing MooseFS:
@@ -83,6 +83,26 @@ We will leave mfsmaster.cfg as is.
       cd /etc/mfs
       cp mfschunkserver.cfg.sample mfschunkserver.cfg
       cp mfshdd.cfg.sample mfshdd.cfg
+
+- edit mfschunkserver.cfg to connect with master server:
+
+     MASTER_HOST = 10.0.5.200
+
+- edit mfshdd.cfg:
+
+      /mnt/mfschunks1 
+
+- Create/Format Partition:
+
+    mkdir /mnt/mfschunks1
+    chown -R mfs:mfs /mnt/mfschunks1
+
+- Start chunk servers:
+
+    systemctl enable moosefs-chunkserver
+    systemctl start moosefs-chunkserver
+
+
 
 
 
