@@ -132,6 +132,11 @@ Client installation:
 
 
 
+# References
 
+- https://moosefs.com/Content/Downloads/moosefs-3-0-users-manual.pdf
+- https://burnhamforensics.com/2019/04/06/moosefs-build-and-installation-guide/
+- https://medium.com/@nimashandk94/dns-server-configuration-on-centos-575ff319af33
+- https://www.server-world.info/en/note?os=CentOS_7&p=dns&f=1
 
 
