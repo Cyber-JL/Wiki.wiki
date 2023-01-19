@@ -1,6 +1,5 @@
 # [[Class Notes]]
 
-
 ***
 
 # [[Lab Notes/Tech Journal]]
