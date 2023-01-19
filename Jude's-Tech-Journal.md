@@ -18,8 +18,6 @@
 
 * [[SEC-335-01: Eth. Hacking & Pen. Testing]]
 
-* [[SYS-320-01: Automation and Scripting]]
-
 
 
 ***
