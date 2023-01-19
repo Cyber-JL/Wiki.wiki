@@ -1,4 +1,5 @@
 ##  Class Notes
+* [[]]
 
 ***
 
@@ -8,3 +9,7 @@
 ***
 
 ## Tool Notes
+
+[[Bash]]
+
+[[Powershell]]
