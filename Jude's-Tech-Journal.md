@@ -14,7 +14,7 @@
 
 * [[SYS-265-01]]
 
-* [[SEC-350-01]]
+* [[SEC-350-01: Enterprise and Network Security Controls]]
 
 * [[SEC-335-01: Eth. Hacking & Pen. Testing]]
 
