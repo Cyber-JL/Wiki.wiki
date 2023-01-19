@@ -1,10 +1,10 @@
-# [[Class Notes]]
+##  Class Notes
 
 ***
 
-# [[Lab Notes/Tech Journal]]
+## Lab Notes/Tech Journal
 
 
 ***
 
-# [[Tool Notes]]
+## Tool Notes
