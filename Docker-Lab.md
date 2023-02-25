@@ -2,6 +2,16 @@
 - Set network adapter to sys265 LAN
 - `sudo vi /etc/netplan/00-installer-config.yaml`
 
+       network:
+          ethernet:
+             ens160:
+               addresses:
+                   - <ip adress of machine>
+               gateway4: <ip address of dateway>
+               nameservers:
+                  addresses: <[addresse(s) of nameserver(s)/dns>
+          version 2
+
 ![](https://lh3.googleusercontent.com/bc2F18W-ufW5ubIhB437ROVISJcq0ifZbENrUUrvdvbY1FFSexmnRuDdyOMGq7wlTmlR77AV6ZJAr8-_EOtcrjDeme6WOQMe3HZiqEaY8eo8AuNktnsemoMLvPh_tuw5v5Q3a3TnEdPoP13wDotJrRL1_CMJwiKbVncfupC_ZubVqcwkrWnd5gyVEjWFYtqf-o1D2pqPJfOTwBczpJmo0axtGB7OALsXNw2JQPedfSFvp4NnF52PVT4COeea_RyWJVWTkWN3tYKqWFv7QWxAy5yRwx5JJ_melXWYEf63Y2qSogcmQ7vYNp8ENP8udnsTrDx6vnUF1u-0MU0bu20kLsfIXIkv2G1NXhmvt1_YkR96fF3FISkgqek2KpRDDummJLL9qIYsODK6B4j4a9mbWuOZcXYo4ox_ADReROjZOsmKwXGt97yVfCy2VmnNGn9p4bUeh_Ni2SNg3mvqrSwpM-YOpXz8QSAQSdf7mIa_eh6yv0p8j7BMTnHNjYhgiV_rbuOGIVDrx5fLwDmzQ52sG7X0_IFN1jLZ4YyTXgKaiPSwk_1fdxtnNkdv1ObRELMepkG4k7DSlvn01GQg8_q2ndJV6IIEee_H4O1-Ahk9gEa0SvqNYsFu3mEOF06w39Q2zHrzyij-lHsLoz2I0_ZnJTM0w5z6OZVMI6wHK5MvchuLuffnCxhx2nuEZ7TqxoRJtDP9n_wZAC7X18HXsuYv8P5r_qujSzHHjtv5LPiwcBuHcq--mrdQz1UVcNXPCQ=w832-h336-no?authuser=0)
 
 - add a user `sudo adduser jude`
